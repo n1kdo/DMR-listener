@@ -19,7 +19,6 @@ There is data generated:
   data, but is verified nightly against the collected usage data.  By using the last heard data,
   a user can figure out what talkgroups are working where.  The static data is still maintained
   by hand by me based on reading log data from the nightly jobs.  This is suboptimal.
-* Web reports for repeater and user usage, live at https://www.n1kdo.com/dmr_data
 
 This is perhaps the fourth generation of this, the current version uses `async_lister.py` 
 to listen to Brandmeister and HamDigital cbridge to try to collect useful information from

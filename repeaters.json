@@ -452,6 +452,11 @@
         "talkgroup": 311322,
         "slot": 2,
         "mode": 0
+      },
+      {
+        "talkgroup": 3113,
+        "slot": 2,
+        "mode": 0
       }
     ]
   },
