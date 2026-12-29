@@ -165,6 +165,24 @@ sio = socketio.AsyncClient(handle_sigint=False)
 @sio.event
 async def connect():
     logging.debug('sio.event connect')
+    # add interesting repeaters to the list of monitored data
+    for peer_id in interesting_peer_ids:
+        #print (peer_id)
+        try:
+            con = f'con_{peer_id}'
+            #await sio.emit('join', 'everything')
+            await sio.emit('join', con)
+            logging.debug(f"emitted join('{con}')")
+        except Exception as e:
+            logging.error(f'failed to join brandmeister live hub stream: {e}', exc_info=e)
+    # add interesting talk groups to the list of monitored data
+    for tg in interesting_talk_groups:
+        try:
+            dst = f'dst_{tg}'
+            await sio.emit('join', dst)
+            logging.debug(f"emitted join('{dst}')")
+        except Exception as e:
+            logging.error(f'failed to join brandmeister live hub stream: {e}', exc_info=e)
 
 
 @sio.on('mqtt')
@@ -176,6 +194,11 @@ async def mqtt(data):
     # logging.debug('sio mqtt received')
     raw_data = json.loads(data['payload'])
     try:
+        # Brandmeister has no server-side filter for Session-Stop (the 'join'
+        # topic only supports 'everything' and 'activeSessions'), so we
+        # subscribe to the whole stream and only act on completed calls here.
+        # A call is only useful once it has stopped, since that is when
+        # Start/Stop times and TotalCount are final.
         if raw_data.get('Event', '').strip() == 'Session-Stop':
             logging.debug('Session-Stop ' + str(raw_data))
             destination_id = raw_data.get('DestinationID', -1)
