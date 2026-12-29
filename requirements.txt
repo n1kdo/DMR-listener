@@ -1,6 +1,6 @@
-numpy==1.25.2
-matplotlib~=3.7
-python-socketio~=5.3
-websocket-client
-aiohttp~=3.11
+numpy~=2.5
+matplotlib~=3.11
+python-socketio~=5.19
+websocket-client~=1.9
+aiohttp~=3.14
 
