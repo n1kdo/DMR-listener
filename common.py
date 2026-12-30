@@ -1,6 +1,4 @@
-import logging
 import json
-import re
 
 # all traffic to these talk groups will be logged.  TODO: use the TG ID numbers instead.
 interesting_talk_group_names = [
@@ -14,7 +12,7 @@ interesting_talk_group_names = [
     'GA North',  # 31134
     'North Georgia',  # 31134 TODO SHOULD NORMALIZE
     'GA Skywarn',  # 31139
-    'Georgia Skywarn'  # 31139 TODO SHOULD NORMALIZE
+    'Georgia Skywarn',  # 31139 TODO SHOULD NORMALIZE
     "SEreg",
     #"Vidalia Net",
 ]
@@ -30,6 +28,7 @@ interesting_talk_groups = [3113,
                            31137,
                            31138,
                            31139,
+                           311340,
                            ]
 
 less_interesting_talk_group_names = [  # for debugging with more volume
@@ -47,67 +46,150 @@ less_interesting_talk_group_names = [  # for debugging with more volume
     'BM Worldwide',
 ]
 
-less_interesting_talk_groups = [91, 93, 310, 311, 312, 313, 314, 315, 315, 317, 318, 319, 3100, ]
+less_interesting_talk_groups = [91, 93, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 3100, ]
 
-# all traffic from the interesting peers will be logged.  Best to not turn on Brandmeister.
+# all traffic from the interesting peers will be logged.
+# this is currently every repeater in Georgia.
+# list create by the RadioID-fetcher.py script.
 interesting_peers = {
     310028: 'KK4JPG Forsyth',
     310051: 'K5TEX Free Home',
-    310293: 'W4BOC Stone Mountain',
-    310295: "W4KIP Little Sweat Mountain",
+    310248: 'WB4GWA Concord',
+    310284: 'K8GI St Simons Isl',
+    310295: 'W4KIP Marietta',
+    310301: 'NI4Y Atlanta',
+    310314: 'N5FL Free Home',
+    310331: 'N4LMC Lookout Mountain',
+    310368: 'N5JMD Lawrenceville',
     310371: 'W4DOC Atlanta',
+    310387: 'W4JEW Atlanta',
     310466: 'K4VYX Savannah',
-    310558: 'N4MSE Hilton Head SC',
+    310469: 'KD4GGY Jesup',
+    310475: 'W1KFR Kingsland',
+    310492: 'KN4OAJ Dacula',
     310592: 'KG4BKO Vidalia',
-    310969: 'W4KST Marietta',
-    310996: 'KM4EYX Douglas',
+    310595: 'KK4GXP Baxley',
+    310618: 'WB4BXO Lagrange',
+    310776: 'AB4KE Lagrange',
+    310795: 'KG4PXG Brunswick',
+    310958: 'AB4KK Folkston',
+    310964: 'N4LMC Lookout Mountain',
+    310965: 'N4LMC Lookout Mountain',
+    310966: 'N4LMC Lookout Mountain',
+    310969: 'W4KST Atlanta',
+    311008: 'AB4KK Folkston',
+    311009: 'AB4KK Folkston',
+    311010: 'AB4KK Folkston',
+    311011: 'AB4KK Folkston',
+    311066: 'KN4RQL Fayetteville',
+    311114: 'W0WHS Fayetteville',
+    311139: 'WX4SKY Newnan',
+    311206: 'KC2CWT KingsLand',
+    311292: 'K4QHR Kingsland',
+    311301: 'KC6OVD Atlanta',
     311303: 'KE4OKD Sandy Springs',
     311304: 'N8WHG Jasper',
+    311305: 'W7QO Atlanta',
     311307: 'W1KFR Kingsland',
     311308: 'K4VLD Valdosta',
+    311309: 'W7QO Atlanta',
+    311310: 'W7QO Atlanta',
+    311311: 'KJ4KKB Dallas',
+    311312: 'KJ4KPX Stockbridge',
     311314: 'KD4KHO Canton',
-    311315: 'N8WHG Powder Springs',
-    311318: 'K4KHR Kingsland',
+    311315: 'N8WHG Acworth',
+    311317: 'N4IRR Marietta',
+    311318: 'K4QHR Kingsland',
     311319: 'KD4GGY Jesup',
-    311320: 'W4CBA Cumming',
-    311321: 'N4TAW  Between',
-    311322: 'KA3JIJ Gainesville',
+    311321: 'N4TAW Between',
+    311322: 'KA3JIJ Clermont',
+    311323: 'W4OO Marietta',
+    311324: 'W4OO Cumming',
     311325: 'N4IRR Marietta',
     311326: 'AI1U Lawrenceville',
+    311327: 'N4LMC Lookout Mountain',
+    311328: 'KA3JIJ Clermont',
     311329: 'KE4UAS McDonough',
-    311334: 'K4KV Tifton',
+    311330: 'N8WHG Jasper',
+    311331: 'KJ4KKB Dallas',
+    311333: 'N4LMC Lookout Mountain',
     311336: 'AI1U Lawrenceville',
     311337: 'WA4ASI Covington',
-    311338: 'KD4Z Roswell',
+    311338: 'KD4Z Marietta',
     311339: 'KD4APP Ball Ground',
-    311340: 'W4KIP Little Sweat',
-    311343: 'W4KIP Pine Log',
-    311344: 'W4KIP Blackjack',
+    311340: 'W4KIP Marietta',
+    311341: 'N9USN Kingsland',
+    311342: 'WB4ULK Ellerslie',
+    311343: 'W4KIP Waleska',
+    311344: 'W4KIP Atlanta',
+    311345: 'KC4YAP Sparta',
+    311346: 'KK4EQB College park',
     311347: 'WB4BXO LaGrange',
     311348: 'WR4SG Valdosta',
-    311350: 'KM4DND Waycross',
-    311428: 'N4MPC Decatur',
+    311350: 'KK4GXP Waycross',
+    311428: 'N4MPC Marietta',
+    311436: 'KA3JIJ Gainesville',
+    311443: 'KC4YAP Devereux',
     311563: 'WA4ASI Covington',
-    311617: 'KE4PMP Parrot GA',
-    311637: 'NG4RF Cumming',
+    311611: 'K4VYX Guyton',
+    311617: 'KE4PMP Parrot',
+    311637: 'NG4RF Sawnee Mountain',
     311639: 'K4EGA Eatonton',
+    311798: 'WX4BCA McDonough',
+    312074: 'K4CGA Dallas',
+    312080: 'NI4Y Atlanta',
+    312087: 'KO4GVX Lookout Mountain',
     312243: 'N4RMG Rome',
     312284: 'KD4IEZ Dublin',
-    312288: 'AF1G Kathleen',
+    312292: 'N4MPC Marietta',
+    312359: 'KD4IEZ Dublin',
+    312369: 'N9BMG Hahira',
     312384: 'KZ4FOX Athens',
-    312391: 'KE4PMP Cochrane',
+    312391: 'KE4PMP Cochran',
     312429: 'KE4RJI Tifton',
     312444: 'KZ4FOX Athens',
+    312446: 'KO4PQJ Canton',
     312477: 'WX4EMA Macon',
+    312485: 'KE4PMP Pelham',
+    312486: 'W4PFT Carnesville',
     312732: 'N4SFU Twin City',
-    312779: 'WY4EMY Kathleen',
+    312745: 'KO4TLN Dallas',
+    312764: 'W4EEE Statham',
+    312779: 'WY4EMA Kathleen',
+    312885: 'KD4IEZ Wrens',
     313027: 'KE4UHF Vidalia',
+    313054: 'K4HQV Monroe',
+    313084: 'KK4ZNJ Hinesville',
+    313122: 'KQ4BBQ Hinesville',
     313142: 'W4BOC Stone Mountain',
+    313143: 'W4BOC Stone Mountain',
+    313148: 'KK4GXP Millwood',
+    313169: 'W4CMB Carnesville',
+    313182: 'WX4PCH Powersville',
+    313185: 'K4VYX Statesboro',
     313248: 'K4IO Mansfield',
     313269: 'AI1U Snellville',
-    313874: 'K9APD Pine Log Mountain Waleska',
-    314785: 'W4MB Kathleen',
-    314796: 'WD4EMA Chatsworth',
+    313279: 'W4HDJ Duluth',
+    313369: 'K4QHR Kingsland',
+    313482: 'W4PFT Tiger',
+    313490: 'WX4CEM Marietta',
+    313793: 'N4LRP Milledgeville',
+    313987: 'K8MDM West Cobb',
+    314127: 'KK4CNMR Grovetown',
+    314146: 'KK4GXP Brunswick',
+    314151: 'N4LMC Lookout Mountain',
+    314227: 'KE4PMP Vidalia',
+    314369: 'K4KNS Evans',
+    314413: 'KC3ART Dawsonville',
+    314421: 'W4KST Marietta',
+    314460: 'KE4PMP Vidalia',
+    314469: 'N4TS Mountain City',
+    314591: 'KQ4DZY Gainesville',
+    314785: 'WM4B Kathleen',
+    314991: 'KF4DGN Homer',
+    314995: 'K9PAL Grovetown',
+    314996: 'KI4DPR Waynesboro',
+    315156: 'WX4NN Waleska',
     }
 
 interesting_peer_ids = interesting_peers.keys()
@@ -603,8 +685,9 @@ for network in networks:
             else:
                 aliases[network].append(tg_name)
 
-with open('talkgroups.json', 'w') as outfile:
-    json.dump(new_master_dict, outfile, indent=2)
+if False:
+    with open('talkgroups.json', 'w') as outfile:
+        json.dump(new_master_dict, outfile, indent=2)
 
 talk_group_alias_to_number_dict = {}
 talk_group_number_to_name_dict = {}
@@ -631,5 +714,11 @@ for network in networks:
     talk_group_name_to_number_mapping[network] = {}
     talk_group_number_to_data_mapping[network] = {}
     for talk_group in talk_groups[network]:
-        talk_group_name_to_number_mapping[network][talk_group['name']] = talk_group
+        # first-wins for name lookups, matching the linear scan the listener
+        # used to do and talk_group_alias_to_number_dict.  Some names appear
+        # more than once on purpose (e.g. 'Kingsland Digital' maps to both
+        # 31137, the talkgroup number, and 311307, direct node access), so
+        # the first entry is the authoritative one for name resolution.
+        if talk_group['name'] not in talk_group_name_to_number_mapping[network]:
+            talk_group_name_to_number_mapping[network][talk_group['name']] = talk_group
         talk_group_number_to_data_mapping[network][talk_group['tg']] = talk_group

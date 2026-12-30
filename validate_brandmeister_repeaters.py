@@ -41,8 +41,7 @@ def main():
             new_talk_groups = query_brandmeister_talkgroups(peer_id)
             if len(new_talk_groups) > 0:
                 new_len = len(new_talk_groups)
-                old_len = len(repeater.get('talk_groups'))
-                old_len = 0  # DEBUG
+                old_len = len(repeater.get('talk_groups') or [])
                 if new_len != old_len:
                     #print(peer_id)
                     #print(repeater.get('talk_groups'))

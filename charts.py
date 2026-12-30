@@ -143,7 +143,8 @@ def plot_activity(time_series, title, filename=None, start_date=None, end_date=N
                     duration = None
             data[j + 1].append(duration)
 
-    fig = plt.Figure(figsize=(WIDTH_INCHES, HEIGHT_INCHES), dpi=100, tight_layout=True)
+    fig = plt.figure(figsize=(WIDTH_INCHES, HEIGHT_INCHES), dpi=100)
+    fig.tight_layout()
     ax = fig.add_subplot(111, facecolor=BG)
     ax.set_title(title, color=FG, size='xx-large', weight='bold')
     dates = matplotlib.dates.date2num(data[0])
@@ -159,7 +160,7 @@ def plot_activity(time_series, title, filename=None, start_date=None, end_date=N
     line_styles = ['-', '-', '-', '-', '-', ':', '--', ':', '--', '--', '-.']  # -.
     marker_style = ['o', 'v', 's', 'p', 'P', '*', 'h', 'X', 'd', '8', 'x']
     for i in range(0, len(interesting_talk_groups)):
-        ax.plot_date(dates, data[i + 1], color=colors[i],
+        ax.plot(dates, data[i + 1], color=colors[i],
                      linestyle=line_styles[i],
                      # marker=marker_style[i],
                      # markersize=0,
@@ -253,7 +254,8 @@ def plot_activity_stackbar(time_series, title, filename=None, start_date=None, e
             if bin_total_duration > max_duration:
                 max_duration = bin_total_duration
 
-    fig = plt.Figure(figsize=(WIDTH_INCHES, HEIGHT_INCHES), dpi=100, tight_layout=True)
+    fig = plt.figure(figsize=(WIDTH_INCHES, HEIGHT_INCHES), dpi=100)
+    fig.tight_layout()
     ax = fig.add_subplot(111, facecolor=BG)
     ax.set_title(title, color=FG, size='xx-large', weight='bold')
     dates = matplotlib.dates.date2num(data[0])
@@ -275,8 +277,12 @@ def plot_activity_stackbar(time_series, title, filename=None, start_date=None, e
         width = 0.04
     logging.info('width = {}'.format(width))
 
-    cmap = matplotlib.cm.get_cmap('tab10')
-    bar_offset = np.zeros((len(dates)), dtype=np.float_)
+    try:
+        cmap = matplotlib.colormaps['tab10']  # matplotlib >= 3.5
+    except AttributeError:
+        cmap = matplotlib.cm.get_cmap('tab10')  # older matplotlib
+    # np.float64 works on numpy 1.x and 2.x; np.float_ was removed in numpy 2.0
+    bar_offset = np.zeros((len(dates)), dtype=np.float64)
     for i in range(0, len(interesting_talk_groups)):
         bar_data = np.array(data[i + 1])
         ax.bar(dates, bar_data,

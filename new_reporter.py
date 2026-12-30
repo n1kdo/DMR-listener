@@ -1,6 +1,7 @@
 #!/bin/python3
 import csv
 import datetime
+import html
 import json
 import logging
 import sys
@@ -83,8 +84,12 @@ def read_log(filename, start, end):
                     try:
                         row['duration'] = float(duration)
                     except Exception as e:
+                        # H3: always assign a numeric fallback; leaving the
+                        # original string here caused a NameError (or TypeError)
+                        # further downstream.
                         print(e)
                         print(row)
+                        row['duration'] = 0.0
                 else:
                     row['duration'] = 0.0
                 if row.get('peer_id') is not None:
@@ -94,7 +99,7 @@ def read_log(filename, start, end):
                 if row.get('dest') is not None:
                     talk_group = row['dest']
                     peer_id = row.get('peer_id')
-                    tg_id = row.get('tg_id')
+                    tgid = row.get('tgid')
                     # filter out talk groups that are uninteresting
                     # if talk_group not in interesting_talk_group_names and peer_id not in interesting_peer_ids:
                     if peer_id not in interesting_peer_ids:
@@ -113,7 +118,7 @@ def read_log(filename, start, end):
                                 talk_group = remap['tg_name_new']
                     row['talk_group'] = talk_group
 
-                    #if tg_id not in interesting_talk_groups:
+                    #if tgid not in interesting_talk_groups:
                     #    continue
                     #if talk_group not in interesting_talk_group_names:
                     #    continue
@@ -299,14 +304,14 @@ color: black;
                 continue
             htmlfile.write('<div class="tab">\n')
             htmlfile.write('<input type="checkbox" id="chck{}">\n'.format(ctr))
-            rptr = '{} {} {}'.format(repeater['call'], repeater['output'], repeater['location'])
+            rptr = html.escape('{} {} {}'.format(repeater['call'], repeater['output'], repeater['location']))
             if last_heard is None:
                 htmlfile.write('<label class="tab-label red" for="chck{}">{} (not heard)</label>\n'.format(ctr, rptr))
             else:
                 htmlfile.write('<label class="tab-label" for="chck{}">{}</label>\n'.format(ctr, rptr))
             htmlfile.write('<div class="tab-content">\n')
             htmlfile.write('<table class="talk-groups-table">\n')
-            info = '{} {} {} {} CC {} {}'.format(repeater['call'], repeater['location'], repeater['output'], repeater['input'], repeater['color_code'], repeater['network'])
+            info = html.escape('{} {} {} {} CC {} {}'.format(repeater['call'], repeater['location'], repeater['output'], repeater['input'], repeater['color_code'], repeater['network']))
             htmlfile.write('<tr><th colspan="4" class="rptr-info">{}</th></tr>\n'.format(info))
             if last_heard is not None:
                 last_heard = 'Last Heard ' + last_heard.strftime("%Y-%m-%d %H:%M:%S")
@@ -334,11 +339,11 @@ color: black;
                             mode = 'static'
                         else:
                             mode = ''
-                        htmlfile.write(f'<tr><td class="tg-name">{talk_group_data["description"]}</td><td class="tg-number">{tg_number}</td><td class="tg-number">{tg_timeslot}</td><td class="tg-number">{mode}</td></tr>\n')
+                        htmlfile.write(f'<tr><td class="tg-name">{html.escape(str(talk_group_data["description"]))}</td><td class="tg-number">{tg_number}</td><td class="tg-number">{tg_timeslot}</td><td class="tg-number">{mode}</td></tr>\n')
             htmlfile.write('</table>\n')
 
             if notes is not None:
-                htmlfile.write('<p class="notes">{}</p>\n'.format(notes))
+                htmlfile.write('<p class="notes">{}</p>\n'.format(html.escape(str(notes))))
             htmlfile.write('</div>\n')
             htmlfile.write('</div>\n')
             ctr += 1
@@ -407,8 +412,8 @@ TABLE, TH, TD {
                 else:
                     peer_str = peer.get('peer_name') or 'unknown'
                 htmlfile.write('<td class="right">{}</td>'.format(peer_str))
-                htmlfile.write('<td>' + peer['peer_callsign'] + '</td>')
-                htmlfile.write('<td>' + peer['peer_name'] + '</td>')
+                htmlfile.write('<td>' + html.escape(str(peer['peer_callsign'])) + '</td>')
+                htmlfile.write('<td>' + html.escape(str(peer['peer_name'])) + '</td>')
                 htmlfile.write('<td class="right">' + str(peer['count']) + '</td>')
                 htmlfile.write('<td>' + convert_elapsed(peer['total_elapsed']) + '</td>')
                 htmlfile.write('<td>{:%Y-%m-%d %H:%M}</td>'.format(peer['last_heard']))
@@ -423,7 +428,7 @@ TABLE, TH, TD {
                         continue
                     htmlfile.write('<tr class="talkgroup-row">')
                     htmlfile.write('<td colspan="2" class="right">{:6d}</td>'.format(talk_group['talk_group_number']))
-                    htmlfile.write('<td>{:s}</td>'.format(talk_group['talk_group']))
+                    htmlfile.write('<td>{:s}</td>'.format(html.escape(str(talk_group['talk_group']))))
                     htmlfile.write('<td class="right">{:5d}</td>'.format(talk_group['count']))
                     htmlfile.write('<td>' + convert_elapsed(talk_group['total_elapsed']) + '</td>')
                     htmlfile.write('<td>{:%Y-%m-%d %H:%M}</td>'.format(talk_group['last_heard']))
@@ -550,7 +555,7 @@ def print_talkgroups(talkgroups_list):
     print('tg name          TG # count   elapsed ')
     print('------------ -------- ----- ----------')
     for tg in talkgroups_list:
-        talk_group_data = talk_group_name_to_number_mapping['K4USD'].get(tg['talk_group'])
+        talk_group_data = talk_group_name_to_number_mapping['DMR-SE'].get(tg['talk_group'])
         if talk_group_data is None:
             talk_group_number = -1
         else:
@@ -666,11 +671,11 @@ ul {
         htmlfile.write('<tr class="header-row"><th>Call</th><th>Name</th><th>Contact ID</th><th>Count</th><th>Elapsed</th><th>Last Heard UTC</th></tr>\n')
         for user in users_list:
             htmlfile.write('<tr class="user-row">')
-            htmlfile.write('<td>{:s}</td>'.format(user['radio_name']))
-            htmlfile.write('<td>{:s}</td>'.format(user['radio_username']))
+            htmlfile.write('<td>{:s}</td>'.format(html.escape(str(user['radio_name']))))
+            htmlfile.write('<td>{:s}</td>'.format(html.escape(str(user['radio_username']))))
             htmlfile.write('<td class="right">{:d}</td>'.format(user['radio_id']))
             htmlfile.write('<td class="right">{:d}</td>'.format(user['count']))
-            htmlfile.write('<td>{:s}'.format(convert_elapsed(user['total_elapsed'])))
+            htmlfile.write('<td>{:s}</td>'.format(convert_elapsed(user['total_elapsed'])))
             htmlfile.write('<td>{:%Y-%m-%d %H:%M}</td>'.format(user['last_heard']))
             htmlfile.write('</tr>\n')
 
@@ -679,10 +684,10 @@ ul {
             sorted_peers = sorted(all_peers, key=lambda peer: peer['total_elapsed'], reverse=True)
             for peer in sorted_peers:
                 htmlfile.write('<tr class="peer-row">')
-                htmlfile.write('<td class="peer-col-1" colspan="2">{:s}</td>'.format(peer['peer_callsign']))
+                htmlfile.write('<td class="peer-col-1" colspan="2">{:s}</td>'.format(html.escape(str(peer['peer_callsign']))))
                 htmlfile.write('<td class="right">{:d}</td>'.format(peer['peer_id']))
                 htmlfile.write('<td class="right">{:d}</td>'.format(peer['count']))
-                htmlfile.write('<td>{:s}'.format(convert_elapsed(peer['total_elapsed'])))
+                htmlfile.write('<td>{:s}</td>'.format(convert_elapsed(peer['total_elapsed'])))
                 htmlfile.write('<td>{:%Y-%m-%d %H:%M}</td>'.format(peer['last_heard']))
                 htmlfile.write('</tr>\n')
 
@@ -693,13 +698,13 @@ ul {
                     htmlfile.write('<tr class="tg-row">')
                     if talk_group['talk_group_number'] < 1:
                         bad_talk_group_number = talk_group['talk_group'].split(' ')[-1]
-                        htmlfile.write('<td class="tg-col-1 unknown-tg" colspan="2">{:18s}</td>'.format(talk_group['talk_group']))
-                        htmlfile.write('<td class="unknown-tg right">{}</td>'.format(bad_talk_group_number))
+                        htmlfile.write('<td class="tg-col-1 unknown-tg" colspan="2">{:18s}</td>'.format(html.escape(str(talk_group['talk_group']))))
+                        htmlfile.write('<td class="unknown-tg right">{}</td>'.format(html.escape(str(bad_talk_group_number))))
                     else:
-                        htmlfile.write('<td class="tg-col-1" colspan="2">{:s}</td>'.format(talk_group['talk_group']))
+                        htmlfile.write('<td class="tg-col-1" colspan="2">{:s}</td>'.format(html.escape(str(talk_group['talk_group']))))
                         htmlfile.write('<td class="right">{:d}</td>'.format(talk_group['talk_group_number']))
                     htmlfile.write('<td class="right">{:d}</td>'.format(talk_group['count']))
-                    htmlfile.write('<td>{:s}'.format(convert_elapsed(talk_group['total_elapsed'])))
+                    htmlfile.write('<td>{:s}</td>'.format(convert_elapsed(talk_group['total_elapsed'])))
                     htmlfile.write('<td>{:%Y-%m-%d %H:%M}</td>'.format(talk_group['last_heard']))
                     htmlfile.write('</tr>\n')
 
@@ -817,11 +822,11 @@ TABLE, TH, TD {
             count += 1
             odd = count % 2
             htmlfile.write('<tr class="user-row-' + str(odd) + '">')
-            htmlfile.write('<td>{:s}</td>'.format(user['radio_name']))
-            htmlfile.write('<td>{:s}</td>'.format(user['radio_username']))
+            htmlfile.write('<td>{:s}</td>'.format(html.escape(str(user['radio_name']))))
+            htmlfile.write('<td>{:s}</td>'.format(html.escape(str(user['radio_username']))))
             htmlfile.write('<td class="right">{:d}</td>'.format(user['radio_id']))
             htmlfile.write('<td class="right">{:d}</td>'.format(user['count']))
-            htmlfile.write('<td>{:s}'.format(convert_elapsed(user['total_elapsed'])))
+            htmlfile.write('<td>{:s}</td>'.format(convert_elapsed(user['total_elapsed'])))
             htmlfile.write('<td>{:%Y-%m-%d %H:%M}</td>'.format(user['last_heard']))
             htmlfile.write('</tr>\n')
         htmlfile.write('</table>\n')
@@ -868,8 +873,8 @@ def normalize_talkgroup_names(calls):
                             # logging.warning(f'no tgdata for {network} {tgid_int}')
                             call['dest'] = f'Unknown Talkgroup {tgid_int}'
                             found_tg_name = True  # not found, not gonna find.
-                else:  # tg_id is 0
-                    #logging.info(f'Brandmeister with tg_id=0 {call}')
+                else:  # tgid is 0
+                    #logging.info(f'Brandmeister with tgid=0 {call}')
                     found_tg_name = True
             else:
                 dest = call.get('dest') or '!missing!'
@@ -970,21 +975,26 @@ def main():
         if num_days <= 14:
             bin_hours = 1
             bins_start = start_time.replace(minute=0, second=0, microsecond=0)
-            bins_end = end_time.replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=1)
         elif num_days <= 30:
             bin_hours = 3
             bins_start = start_time.replace(minute=0, second=0, microsecond=0)
-            h = bins_start.hour // bin_hours * bin_hours  # bin into 24 / bin_hours bins
+            h = bins_start.hour // bin_hours * bin_hours  # align to 3-hour bins
             bins_start = bins_start.replace(hour=h)
-            bins_end = end_time.replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=1)
-            bins_end = bins_end.replace(hour=h)
         else:
             bin_hours = 24
             bins_start = start_time.date()
-            bins_end = end_time.date() + datetime.timedelta(days=1)
 
+        # build the grid of empty bins by stepping from bins_start until we
+        # pass the end of the data range.  Computing the grid this way avoids
+        # the old mis-aligned trailing bins that appeared when the range end
+        # did not fall on a bin boundary (the end used to be re-aligned with
+        # the START's hour offset).
+        if bin_hours == 24:
+            grid_end = end_time.date()
+        else:
+            grid_end = end_time.replace(minute=0, second=0, microsecond=0)
         this_bin_key = bins_start
-        while this_bin_key <= bins_end:
+        while this_bin_key <= grid_end:
             timeseries[this_bin_key] = {'date': this_bin_key}
             this_bin_key = this_bin_key + datetime.timedelta(hours=bin_hours)
 
@@ -1014,6 +1024,7 @@ def main():
             except Exception as e:
                 print(e)
                 print(call)
+                duration = 0.0  # H3: don't let an unparseable duration kill the run
             # build/add to timeseries
             this_bin = timeseries.get(dt)
             if this_bin is None:
@@ -1075,7 +1086,7 @@ def main():
                     talk_groups[talk_group_name] = talk_group
                 talk_group['count'] += 1
                 talk_group['total_elapsed'] += duration
-                talk_group['last_heard'] = None
+                talk_group['last_heard'] = ts
 
         all_talkgroups = list(talk_groups.values())
         sorted_talkgroups = sorted(all_talkgroups, key=lambda tg: tg['total_elapsed'], reverse=True)

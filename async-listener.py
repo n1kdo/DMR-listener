@@ -19,7 +19,7 @@ from common import (ignore_peer_ids,
                     less_interesting_peer_ids,
                     remap_map,
                     site_name_to_network_map,
-                    talk_groups,
+                    talk_group_name_to_number_mapping,
                     talk_group_alias_to_number_dict,
                     talk_group_number_to_name_dict,
                     talk_group_network_number_to_name_dict)
@@ -41,10 +41,13 @@ CBRIDGE_SITE = 'DMR-SE'
 HTTP_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'
 
 LOGGED_CALLS_FILENAME = 'async_logged_calls.txt'
-DUPLICATES_LIST_SIZE = 50
 
 write_files = True
-most_recent_calls = []  # this is used to help prevent duplicate records.
+# Brandmeister sends every stopped session twice: first a raw copy (no
+# SourceCall, TotalCount=0, no Route), then the enriched copy ~1s later.
+# Hold each session for a few seconds and log the most complete copy.
+BM_PENDING_DELAY = 10.0  # seconds
+pending_bm_calls = {}  # sessionID -> {'raw': payload, 'seen': monotonic time}
 missing_destinations = []
 repeaters = []
 repeaters_by_id = {}
@@ -69,8 +72,8 @@ def validate_call_data(call):
     if network_name is None:
         logging.warning(f'No network for site {site} {call}')
         return False
-    network_talk_groups = talk_groups.get(network_name)
-    if network_talk_groups is None:
+    network_name_to_tg = talk_group_name_to_number_mapping.get(network_name)
+    if not network_name_to_tg:
         logging.warning(f'No talk groups for network {network_name} {call}')
         return False
     peer_id = call.get('peer_id')
@@ -80,11 +83,10 @@ def validate_call_data(call):
             if remap['tg_name_old'] == call_talk_group_name:
                 call_talk_group_name = remap['tg_name_new']
 
-    found_talk_group = None
-    for talk_group in network_talk_groups:
-        if talk_group.get('name') == call_talk_group_name:
-            found_talk_group = talk_group
-            break
+    # O(1) lookup; the mapping is built first-wins in common.py, so this
+    # resolves duplicated names (e.g. 'Kingsland Digital') the same way the
+    # old linear scan did.
+    found_talk_group = network_name_to_tg.get(call_talk_group_name)
     if found_talk_group is None:
         logging.warning(f'Cannot find talk group "{call_talk_group_name}" in network "{network_name}" on repeater "{repeater_name}".')
         logging.warning(call)
@@ -99,44 +101,38 @@ def validate_call_data(call):
             logging.warning(f'Confused! dest_id {dest_id} does not match found tg: {found_talk_group} in call {call}')
             call['dest'] = f'{call_talk_group_name} {dest_id}'  # make brandmeister talk groups show up as "Local x"
 
-    if dest_id is not None:
-        peer_id = call.get('peer_id')
-        if peer_id is not None:
-            repeater = repeaters_by_id.get(peer_id)
-            if repeater is not None:
-                # print(f'found repeater {repeater}')
-                repeater_talk_groups = repeater.get('talk_groups')
-                if repeater_talk_groups is not None:
-                    found_talk_group = None
-                    for talk_group in repeater_talk_groups:
-                        if dest_id == talk_group.get('talkgroup'):
-                            # print(f'found matching talk group {talk_group}')
-                            found_talk_group = talk_group
-                    if found_talk_group is not None:
-                        found_slot = found_talk_group.get('slot')
-                        slot = call.get('slot')
-                        # print(f'found_slot {found_slot}, slot {slot}')
+    # NOTE: an earlier version of this function also looked up dest_id in the
+    # repeater's static talkgroup list and computed found_slot, but those
+    # values were never used and no caller reads this function's return
+    # value, so that dead block was removed.
     return found_talk_group is not None
+
+
+def csv_safe(s):
+    """M1: the log file is read back as a plain comma-split CSV, so any
+    comma inside a user-supplied string (Brandmeister SourceName,
+    callsigns, talkgroup names...) would shift every column of that row
+    for the reporter.  Neutralize them."""
+    if s is None:
+        return ''
+    return str(s).replace(',', '_')
 
 
 def append_logged_calls(filename, calls):
     if calls is not None and len(calls) > 0:
+        lines = []
+        for call in calls:
+            line = f"{call['timestamp']},{call['site']},{csv_safe(call['dest'])},{call['peer_id']}," \
+                   f"{csv_safe(call['peer_callsign'])},{csv_safe(call['peer_name'])},{call['radio_id']}," \
+                   f"{csv_safe(call['radio_callsign'])},{csv_safe(call['radio_username'])},{call['duration']}," \
+                   f"{csv_safe(call['sourcepeer'])},{call.get('dest_id') or 0},{call.get('slot') or 0}"
+            lines.append(line)
         if write_files:
             with open(filename, 'a') as outfile:
-                for call in calls:
-                    line = f"{call['timestamp']},{call['site']},{call['dest']},{call['peer_id']}," \
-                           f"{call['peer_callsign']},{call['peer_name']},{call['radio_id']}," \
-                           f"{call['radio_callsign']},{call['radio_username']},{call['duration']}," \
-                           f"{call['sourcepeer']},{call.get('dest_id') or 0},{call.get('slot') or 0}"
-
+                for line in lines:
                     outfile.write(line + '\n')
-                    # print(line)
         else:
-            for call in calls:
-                line = f"{call['timestamp']},{call['site']},{call['dest']},{call['peer_id']}," \
-                       f"{call['peer_callsign']},{call['peer_name']},{call['radio_id']}," \
-                       f"{call['radio_callsign']},{call['radio_username']},{call['duration']}," \
-                       f"{call['sourcepeer']},{call.get('dest_id') or 0},{call.get('slot') or 0}"
+            for line in lines:
                 logging.info(f'not writing: {line}')
 
 
@@ -145,7 +141,9 @@ def safe_int(s, default=-1):
         return s
     try:
         return int(s)
-    except ValueError:
+    except (ValueError, TypeError):
+        # TypeError: int(None) and int({}) etc. -- raw BM payloads do
+        # carry null fields, and safe_int sits on their fast path.
         return default
 
 
@@ -153,9 +151,12 @@ def convert_brandmeister_timestamp(s):
     try:
         dt = datetime.datetime.fromtimestamp(s, tz=datetime.timezone.utc)
         return dt.isoformat()
-    except ValueError as e:
-        logging.error('bad timestamp', exc_info=e)
-        # print(e)
+    except (ValueError, OverflowError, OSError, TypeError) as e:
+        # M5: fromtimestamp() can raise TypeError (non-numeric input),
+        # OSError (out-of-range values, e.g. epoch in milliseconds) and
+        # OverflowError as well as ValueError.  Catch them all so one
+        # weird payload just gets logged and skipped.
+        logging.error(f'bad timestamp {s!r}: {type(e).__name__}: {e}')
         return None
 
 
@@ -185,119 +186,183 @@ async def connect():
             logging.error(f'failed to join brandmeister live hub stream: {e}', exc_info=e)
 
 
+def bm_raw_completeness(raw):
+    """Rough measure of how enriched a Session-Stop payload is.  BM sends
+    each stopped session twice (raw copy first, enriched copy ~1s later),
+    so when de-duplicating by SessionID we keep the more complete copy."""
+    return int(bool(raw.get('TotalCount') or 0)) \
+        + int(bool((raw.get('SourceCall') or '').strip())) \
+        + int(bool((raw.get('Route') or '').strip())) \
+        + int(bool((raw.get('DestinationName') or '').strip())) \
+        + int(bool((raw.get('LinkCall') or '').strip()))
+
+
+def build_brandmeister_call(raw_data, session_id):
+    """Build a loggable call record from a Session-Stop payload.
+    Returns None if the call should not be logged."""
+    destination_id = raw_data.get('DestinationID', -1)
+    context_id = raw_data.get('ContextID', -1)
+    if not isinstance(context_id, int):
+        #logging.warning(f'context ID {context_id} is not an integer, it is a {type(context_id)}')
+        #logging.warning('Session-Stop ' + str(raw_data))
+        context_id = -1  # TODO: why?
+    peer_id = safe_int(context_id)
+    # look for usage of Georgia talk groups from nodes that are not on the list.
+    if peer_id < 1000000 and peer_id not in interesting_peer_ids and peer_id not in ignore_peer_ids and peer_id not in less_interesting_peer_ids and destination_id in interesting_talk_groups:
+        logging.warning(f'BM: interesting usage of talkgroup DestinationID: {destination_id}, from peer ContextID: {context_id}')
+    if destination_id < 999999 and destination_id not in talk_group_number_to_name_dict:
+        if destination_id not in missing_destinations:
+            missing_destinations.append(destination_id)
+            logging.warning(f'can not lookup destination id {destination_id} [brandmeister]')
+
+    start = safe_int(raw_data.get('Start', '0'))
+    end = safe_int(raw_data.get('Stop', '0'))
+    elapsed = float(end - start)
+    total_count = raw_data.get("TotalCount") or 0
+    #  guess_count = int(elapsed * 16.6667)
+    duration = round(total_count * 0.06, 1)  # guesstimate
+    #  print(f'elapsed={elapsed}, total_count={total_count}, guess_count={guess_count}, duration={duration}')
+    if duration != 0:
+        elapsed = duration
+
+    destination_name = raw_data.get('DestinationName', '!missing!').strip()
+    if destination_name not in talk_group_alias_to_number_dict['Brandmeister']:
+        #old_destination_name = destination_name
+        destination_name = talk_group_network_number_to_name_dict['Brandmeister'].get(destination_id, f'({destination_id})')
+        #logging.info(f'Could not find destination name "{old_destination_name}", will use "{destination_name}".')
+        #logging.info(raw_data)
+
+    slot = raw_data.get('Slot', -1)
+    if slot == -1:
+        logging.warning(raw_data)
+    if len(destination_name) == 0 or destination_name == 'Cluster':
+        destination_name = str(destination_id)
+    source_id = raw_data.get('SourceID', 0)
+    source_call = raw_data.get('SourceCall', '').strip()
+    source_name = raw_data.get('SourceName', '').strip()
+    link_call = raw_data.get('LinkCall', '').strip()
+    if link_call == '':
+        if context_id == source_id:
+            link_call = '({})'.format(source_call)
+
+    link_name = raw_data.get('LinkName', '').strip()
+    total_count = safe_int(raw_data.get('TotalCount', '0'))
+
+    if elapsed < 1 and total_count < 5:
+        logging.debug(
+            'Kerchunk! start: {} end:{} elapsed: {} total_count: {} destination: {} sourcecall: {}'.format(
+                start, end, elapsed, total_count, destination_name, source_call))
+
+    if context_id not in ignore_peer_ids:
+        call = {
+            'timestamp': convert_brandmeister_timestamp(start),
+            'unique': session_id,  # this is a unique value for this call
+            'site': 'Brandmeister',  # because this is all of brandmeister here...
+            'dest': destination_name,
+            'dest_id': destination_id,  # NEW NEW NEW
+            'slot': slot,  # NEW NEW NEW
+            'peer_id': context_id,
+            'peer_callsign': link_call,
+            'peer_name': link_name,
+            'radio_id': source_id,
+            'radio_callsign': source_call,
+            'radio_username': source_name,
+            'duration': elapsed,
+            'sourcepeer': '{} -- {}'.format(link_call, context_id)
+        }
+        if len(link_call) == 0 or len(link_name) == 0:
+            logging.debug(f'no link call or name data {str(raw_data)}')
+            return None
+        # test the call here, do not want to log traffic from a C-Bridge
+        if link_name == 'CBridge CC-CC Link' and context_id == 111311:
+            logging.info(f'Not logging {link_name} traffic for call from peer {link_call} {context_id}')
+            return None
+        validate_call_data(call)
+        return call
+    return None
+
+
 @sio.on('mqtt')
 async def mqtt(data):
-    global most_recent_calls
-    global missing_destinations
-    global write_files
-    calls_to_log = []
     # logging.debug('sio mqtt received')
-    raw_data = json.loads(data['payload'])
+    raw_data = None
     try:
-        # Brandmeister has no server-side filter for Session-Stop (the 'join'
-        # topic only supports 'everything' and 'activeSessions'), so we
-        # subscribe to the whole stream and only act on completed calls here.
-        # A call is only useful once it has stopped, since that is when
-        # Start/Stop times and TotalCount are final.
+        raw_data = json.loads(data['payload'])
+        if not isinstance(raw_data, dict):
+            logging.warning(f'mqtt payload is not a JSON object: {raw_data!r}')
+            return
+        # The connect handler subscribes to con_<peer_id> and dst_<tg>
+        # topics, so the server only sends us events for peers and talk
+        # groups we care about.  Those topics still deliver Session-Start,
+        # Session-Update and Session-Stop events; we only act on the
+        # Session-Stops here, since a call record is only complete once the
+        # session has stopped (final Start/Stop times and TotalCount).
         if raw_data.get('Event', '').strip() == 'Session-Stop':
             logging.debug('Session-Stop ' + str(raw_data))
             destination_id = raw_data.get('DestinationID', -1)
             context_id = raw_data.get('ContextID', -1)
             if not isinstance(context_id, int):
-                #logging.warning(f'context ID {context_id} is not an integer, it is a {type(context_id)}')
-                #logging.warning('Session-Stop ' + str(raw_data))
                 context_id = -1  # TODO: why?
-            peer_id = safe_int(context_id)
-            # look for usage of Georgia talk groups from nodes that are not on the list.
-            if peer_id < 1000000 and peer_id not in interesting_peer_ids and peer_id not in ignore_peer_ids and peer_id not in less_interesting_peer_ids and destination_id in interesting_talk_groups:
-                logging.warning(f'BM: interesting usage of talkgroup DestinationID: {destination_id}, from peer ContextID: {context_id}')
             if (destination_id in interesting_talk_groups or context_id in interesting_peer_ids) and context_id not in ignore_peer_ids:
                 logging.debug(f'Session-Stop DestinationID: {destination_id}, ContextID: {context_id}')
-                #  print('len(last_ten)={}'.format(len(last_ten)))
-                sessionID = raw_data.get('SessionID', 'missing')
-                logging.debug(raw_data)
-                if sessionID in most_recent_calls:
-                    logging.debug('duplicate! ' + str(raw_data))
+                session_id = raw_data.get('SessionID')
+                if not session_id:
+                    # no way to de-duplicate; log it right away
+                    call = build_brandmeister_call(raw_data, 'missing')
+                    if call is not None:
+                        append_logged_calls(LOGGED_CALLS_FILENAME, [call])
                 else:
-                    if destination_id < 999999 and destination_id not in talk_group_number_to_name_dict:
-                        if destination_id not in missing_destinations:
-                            missing_destinations.append(destination_id)
-                            logging.warning(f'can not lookup destination id {destination_id} [brandmeister]')
-
-                    start = safe_int(raw_data.get('Start', '0'))
-                    end = safe_int(raw_data.get('Stop', '0'))
-                    elapsed = float(end - start)
-                    total_count = raw_data.get("TotalCount") or 0
-                    #  guess_count = int(elapsed * 16.6667)
-                    duration = round(total_count * 0.06, 1)  # guesstimate
-                    #  print(f'elapsed={elapsed}, total_count={total_count}, guess_count={guess_count}, duration={duration}')
-                    if duration != 0:
-                        elapsed = duration
-
-                    destination_name = raw_data.get('DestinationName', '!missing!').strip()
-                    if destination_name not in talk_group_alias_to_number_dict['Brandmeister']:
-                        #old_destination_name = destination_name
-                        destination_name = talk_group_network_number_to_name_dict['Brandmeister'].get(destination_id, f'({destination_id})')
-                        #logging.info(f'Could not find destination name "{old_destination_name}", will use "{destination_name}".')
-                        #logging.info(raw_data)
-
-                    slot = raw_data.get('Slot', -1)
-                    if slot == -1:
-                        logging.warning(raw_data)
-                    if len(destination_name) == 0 or destination_name == 'Cluster':
-                        destination_name = str(destination_id)
-                    source_id = raw_data.get('SourceID', 0)
-                    source_call = raw_data.get('SourceCall', '').strip()
-                    source_name = raw_data.get('SourceName', '').strip()
-                    link_call = raw_data.get('LinkCall', '').strip()
-                    if link_call == '':
-                        if context_id == source_id:
-                            link_call = '({})'.format(source_call)
-
-                    link_name = raw_data.get('LinkName', '').strip()
-                    total_count = safe_int(raw_data.get('TotalCount', '0'))
-
-                    if elapsed < 1 and total_count < 5:
-                        logging.debug(
-                            'Kerchunk! start: {} end:{} elapsed: {} total_count: {} destination: {} sourcecall: {}'.format(
-                                start, end, elapsed, total_count, destination_name, source_call))
-
-                    if context_id not in ignore_peer_ids:
-                        call = {
-                            'timestamp': convert_brandmeister_timestamp(start),
-                            'unique': sessionID,  # this is a unique value for this call
-                            'site': 'Brandmeister',  # because this is all of brandmeister here...
-                            'dest': destination_name,
-                            'dest_id': destination_id,  # NEW NEW NEW
-                            'slot': slot,  # NEW NEW NEW
-                            'peer_id': context_id,
-                            'peer_callsign': link_call,
-                            'peer_name': link_name,
-                            'radio_id': source_id,
-                            'radio_callsign': source_call,
-                            'radio_username': source_name,
-                            'duration': elapsed,
-                            'sourcepeer': '{} -- {}'.format(link_call, context_id)
-                        }
-                        if len(link_call) == 0 or len(link_name) == 0:
-                            logging.debug(f'no link call or name data {str(raw_data)}')
-                        else:
-                            # test the call here, do not want to log traffic from a C-Bridge
-                            if link_name == 'CBridge CC-CC Link' and context_id == 111311:
-                                logging.info(f'Not logging {link_name} traffic for call from peer {link_call} {context_id}')
-                            else:
-                                validate_call_data(call)
-                                calls_to_log.append(call)
-                                most_recent_calls.insert(0, sessionID)
-                                if len(most_recent_calls) > DUPLICATES_LIST_SIZE:
-                                    most_recent_calls = most_recent_calls[:DUPLICATES_LIST_SIZE]
-
-    except KeyError as ke:
-        logging.error('KeyError: ' + str(ke))
+                    # BM sends each session twice (raw copy first, enriched
+                    # copy ~1s later); hold the best copy until the flusher
+                    # task decides it is final.
+                    now = time.monotonic()
+                    entry = pending_bm_calls.get(session_id)
+                    if entry is None:
+                        pending_bm_calls[session_id] = {'raw': raw_data, 'seen': now}
+                    elif bm_raw_completeness(raw_data) > bm_raw_completeness(entry['raw']):
+                        logging.debug(f'keeping more complete duplicate for session {session_id}')
+                        entry['raw'] = raw_data
+    except Exception as exc:
+        # H2: one malformed payload must never tear down the message loop.
+        # (json.loads, build_brandmeister_call and friends can raise
+        # ValueError/TypeError/etc. on garbage input.)
+        logging.error(f'error handling mqtt payload: {type(exc).__name__}: {exc}')
         logging.error(str(raw_data))
+        logging.error(str(data))
 
-    if len(calls_to_log) > 0:
-        append_logged_calls(LOGGED_CALLS_FILENAME, calls_to_log)
+
+async def pending_bm_call_flusher():
+    """Log Brandmeister calls once their de-duplication window has passed,
+    so the enriched duplicate (which always arrives second) wins over the
+    raw first copy."""
+    while True:
+        try:
+            now = time.monotonic()
+            due = [sid for sid, entry in pending_bm_calls.items()
+                   if now - entry['seen'] >= BM_PENDING_DELAY]
+            calls_to_log = []
+            for session_id in due:
+                entry = pending_bm_calls.pop(session_id, None)
+                if entry is None:
+                    continue
+                try:
+                    call = build_brandmeister_call(entry['raw'], session_id)
+                except Exception as exc:
+                    # one bad payload must not take down the flusher
+                    logging.error(f'bad Brandmeister payload for session {session_id}: '
+                                  f'{type(exc).__name__}: {exc}')
+                    logging.error(str(entry['raw']))
+                    continue
+                if call is not None:
+                    calls_to_log.append(call)
+            if len(calls_to_log) > 0:
+                append_logged_calls(LOGGED_CALLS_FILENAME, calls_to_log)
+        except Exception as exc:
+            # H1: without this, any exception here would kill the flusher
+            # task forever and Brandmeister calls would silently stop
+            # being logged.  Log and keep looping.
+            logging.error(f'error in pending_bm_call_flusher: {type(exc).__name__}: {exc}')
+        await asyncio.sleep(2)
 
 
 @sio.event
@@ -471,27 +536,41 @@ async def cbridge_poller():
     # headers = {'User-Agent': 'N1KDO C-Bridge scraper, contact n1kdo to make it stop.'}
     headers = {'User-Agent': HTTP_USER_AGENT}
 
-    while run_cbridge_poller:
-        calls = []
-        if update_number > 0:
-            url = f'{CBRIDGE_CALL_WATCH_API}?param=ajaxcallwatch&updatenumber={update_number}'
-        else:
-            url = f'{CBRIDGE_CALL_WATCH_API}?param=ajaxcallwatch'
+    # M4: reuse one session for the life of the poller instead of
+    # tearing down and rebuilding the connection every 30 seconds.
+    session = aiohttp.ClientSession(headers=headers)
+    try:
+        while run_cbridge_poller:
+            calls = []
+            if update_number > 0:
+                url = f'{CBRIDGE_CALL_WATCH_API}?param=ajaxcallwatch&updatenumber={update_number}'
+            else:
+                url = f'{CBRIDGE_CALL_WATCH_API}?param=ajaxcallwatch'
 
-        try:
-            logging.debug(f'polling {url}')
-            async with aiohttp.ClientSession(headers=headers) as session:
+            try:
+                logging.debug(f'polling {url}')
                 async with session.get(url) as response:
                     status = response.status
                     if status != 200:
                         logging.warning(f'http get returned status {status}')
                     payload = await response.text('ISO-8859-1')
                     parts = payload.split('\t')
-                    # logging.debug(f'got {len(parts)} rows of data...')
-                    try:
-                        for line in parts:
+                    # M3: parse each row independently.  One malformed row
+                    # used to abort the whole loop and (via the outer
+                    # handler) discard every call parsed so far in this
+                    # poll; now a bad row is skipped and the rest survive.
+                    for line in parts:
+                        try:
                             call = {}
                             line = line.replace('&nbsp;', ' ')
+                            # M2: the feed contains non-breaking spaces as
+                            # raw UTF-8 (\xc2\xa0), but we decode the body
+                            # as ISO-8859-1, so they arrive as 'Â\xa0'
+                            # (or a bare '\xa0').  Without normalization,
+                            # interesting talkgroup names carrying an NBSP
+                            # silently fail to match and calls are dropped.
+                            line = line.replace('Â\xa0', ' ')
+                            line = line.replace('\xa0', ' ')
                             line = line.replace(',', '_')
                             sections = line.split('\010')
                             if len(sections) == 2:
@@ -504,9 +583,7 @@ async def cbridge_poller():
 
                             sections = sections[0].split('\013')
                             if len(sections) != len(data_labels):
-                                print('something is not right!')
-                                print(sections)
-                                print('---')
+                                logging.warning(f'skipping malformed cbridge row with {len(sections)} sections: {sections!r}')
                                 continue
                             if sections[0].strip() == '':
                                 # logging.debug(f'empty row: {sections}')
@@ -536,38 +613,56 @@ async def cbridge_poller():
                                 if filtered_dest in interesting_talk_group_names or peer_id in interesting_peer_ids:
                                     validate_call_data(call)
                                     calls.append(call)
-
-                    except RuntimeError as ex:  # Exception as ex:
-                        print()
-                        print('...problem')
-                        print(line)
-                        e = sys.exc_info()[0]
-                        print('Problem with web query:')
-                        print(e)
-                        print(ex)
-                        # raise ex
+                        except Exception as ex:
+                            logging.error(f'problem parsing cbridge row: {type(ex).__name__}: {ex}')
+                            logging.error(str(line))
+            except ClientConnectorError as exc:
+                logging.error(f'ClientConnectorError polling {url}: {str(exc)}')
+            except Exception as exc:
+                logging.exception(f'error polling {url}: {str(exc)}', exc_info=exc)
             num_calls = len(calls)
             if num_calls > 0:
                 logging.info(f'done polling, collected {num_calls} calls')
+            # M3: this now runs even if the parse loop raised (it can't
+            # anymore, but this keeps the collected batch safe regardless).
             append_logged_calls(LOGGED_CALLS_FILENAME, calls)
-        except ClientConnectorError as exc:
-            logging.error(f'ClientConnectorError polling {url}: {str(exc)}')
-        except Exception as exc:
-            logging.exception(f'error polling {url}: {str(exc)}', exc_info=exc)
-        await asyncio.sleep(30)
+            await asyncio.sleep(30)
+    finally:
+        await session.close()
     logging.warning('cbridge poller exit...')
+
+
+BM_RECONNECT_MIN_DELAY = 5.0  # seconds
+BM_RECONNECT_MAX_DELAY = 300.0  # seconds
+
+
+async def connect_brandmeister():
+    """Connect to the Brandmeister socket.io stream, retrying with
+    exponential backoff (5s, 10s, 20s ... up to 5 minutes) if the server
+    is unreachable or the connection fails.  Returns True once connected."""
+    delay = BM_RECONNECT_MIN_DELAY
+    while run_cbridge_poller:
+        try:
+            await sio.connect(url=BM_API_URL, socketio_path=SIO_PATH, transports='websocket')
+            return True
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logging.error(f'failed to connect to brandmeister ({exc}); '
+                          f'retrying in {delay:.0f}s')
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, BM_RECONNECT_MAX_DELAY)
+    return False
 
 
 async def main():
     global run_cbridge_poller
     global write_files
-    global most_recent_calls
     global missing_destinations
     global repeaters
     global repeaters_by_id
     logging.info('starting')
     write_files = True
-    most_recent_calls = []
     missing_destinations = []
     if args is not None and args.test:
         # interesting_talk_groups.extend(less_interesting_talk_groups)
@@ -584,27 +679,34 @@ async def main():
         repeaters_by_id[repeater['peer_id']] = repeater
 
     aloop = asyncio.get_event_loop()
-    poller = None
-    while run_cbridge_poller:
-        if poller is not None:
+    # start the background tasks once; they survive reconnects
+    poller = aloop.create_task(cbridge_poller())
+    flusher = aloop.create_task(pending_bm_call_flusher())
+    try:
+        while run_cbridge_poller:
+            if not await connect_brandmeister():
+                break  # shutdown requested while retrying
+            logging.info('connected to brandmeister live hub')
             try:
-                poller.cancel()
-            except asyncio.CancelledError as cex:
-                logging.exception('cancel failed', exc_info=cex)
+                # sio.wait() returns when the connection drops; we then
+                # loop around and reconnect with backoff.
+                await sio.wait()
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                logging.error(f'brandmeister connection error: {exc}')
+            logging.warning('brandmeister connection lost, will reconnect')
+    finally:
+        run_cbridge_poller = False
+        for task in (poller, flusher):
+            task.cancel()
+        # let the tasks finish cancelling cleanly
+        await asyncio.gather(poller, flusher, return_exceptions=True)
         try:
-            # uggh python 3.6 backwards compat
-            poller = aloop.create_task(cbridge_poller())
-            #poller = asyncio.create_task(cbridge_poller())
-            # start up brandmeister socketio listener
-            await sio.connect(url=BM_API_URL, socketio_path=SIO_PATH, transports='websocket')
-            await sio.wait()  # TODO is this redundant since it also exists lower in this loop?
-        except KeyboardInterrupt:
-            run_cbridge_poller = False
-            await sio.disconnect()
-
-        await sio.wait()
-        if poller:
-            await poller
+            if sio.connected:
+                await sio.disconnect()
+        except Exception as exc:
+            logging.debug(f'disconnect during shutdown failed: {exc}')
     logging.info('async listener done.')
 
 
