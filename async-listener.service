@@ -9,6 +9,8 @@ Group=jeff
 ExecStart=/home/jeff/cbridge-listener/async-listener.py
 KillMode=process
 WorkingDirectory=/home/jeff/cbridge-listener
+Restart=on-failure
+RestartSec=10
 
 [Install]
 WantedBy=multi-user.target
