@@ -15,16 +15,25 @@ def safe_int(s):
         return -1
 
 
+BM_REQUEST_TIMEOUT = 30  # seconds
+
+
 def query_brandmeister_talkgroups(repeater_id):
-    r = requests.get(f'https://api.brandmeister.network/v2/device/{repeater_id}/talkgroup')
+    r = requests.get(f'https://api.brandmeister.network/v2/device/{repeater_id}/talkgroup',
+                     timeout=BM_REQUEST_TIMEOUT)
+    r.raise_for_status()
     data = r.json()
     talk_groups = []
     for talk_group in data:
-        talk_group.pop('repeaterid')
-        talk_group['talkgroup'] = safe_int(talk_group.pop('talkgroup') or 0)
-        talk_group['slot'] = safe_int(talk_group.pop('slot') or 0)
+        talk_group.pop('repeaterid', None)
+        talk_group['talkgroup'] = safe_int(talk_group.pop('talkgroup', None) or 0)
+        talk_group['slot'] = safe_int(talk_group.pop('slot', None) or 0)
         talk_group['mode'] = 0  # 0 is static
     return data
+
+
+def tg_signature(talk_groups):
+    return sorted((t.get('talkgroup'), t.get('slot')) for t in talk_groups)
 
 
 def main():
@@ -38,14 +47,16 @@ def main():
         network = repeater.get('network') or ''
         if network == 'Brandmeister':
             peer_id = repeater.get('peer_id') or -1
-            new_talk_groups = query_brandmeister_talkgroups(peer_id)
+            try:
+                new_talk_groups = query_brandmeister_talkgroups(peer_id)
+            except Exception as exc:
+                logging.error(f'failed to query BM talkgroups for {peer_id}: {exc}')
+                continue
             if len(new_talk_groups) > 0:
-                new_len = len(new_talk_groups)
-                old_len = len(repeater.get('talk_groups') or [])
-                if new_len != old_len:
-                    #print(peer_id)
-                    #print(repeater.get('talk_groups'))
-                    #print(new_talk_groups)
+                old_talk_groups = repeater.get('talk_groups') or []
+                if tg_signature(new_talk_groups) != tg_signature(old_talk_groups):
+                    logging.info(f'talkgroup change for {repeater.get("call")} {peer_id}: '
+                                 f'{tg_signature(old_talk_groups)} -> {tg_signature(new_talk_groups)}')
                     repeater['talk_groups'] = new_talk_groups
                     updated += 1
     if updated:

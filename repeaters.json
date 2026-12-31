@@ -379,6 +379,11 @@
         "talkgroup": 31151,
         "slot": 2,
         "mode": 0
+      },
+      {
+        "talkgroup": 31131,
+        "slot": 1,
+        "mode": 0
       }
     ]
   },
@@ -439,22 +444,12 @@
     "network": "Brandmeister",
     "talk_groups": [
       {
-        "talkgroup": 93,
-        "slot": 1,
-        "mode": 0
-      },
-      {
-        "talkgroup": 31131,
-        "slot": 1,
-        "mode": 0
-      },
-      {
         "talkgroup": 311322,
         "slot": 2,
         "mode": 0
       },
       {
-        "talkgroup": 3113,
+        "talkgroup": 314991,
         "slot": 2,
         "mode": 0
       }
@@ -502,12 +497,12 @@
     "talk_groups": [
       {
         "talkgroup": 3215969,
-        "slot": 1,
+        "slot": 0,
         "mode": 0
       },
       {
-        "talkgroup": 3217955,
-        "slot": 2,
+        "talkgroup": 3113,
+        "slot": 1,
         "mode": 0
       }
     ]
@@ -529,6 +524,11 @@
       },
       {
         "talkgroup": 3113,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 311340,
         "slot": 2,
         "mode": 0
       }
@@ -674,11 +674,6 @@
         "mode": 0
       },
       {
-        "talkgroup": 98003,
-        "slot": 2,
-        "mode": 0
-      },
-      {
         "talkgroup": 98002,
         "slot": 1,
         "mode": 0
@@ -694,7 +689,42 @@
         "mode": 0
       },
       {
-        "talkgroup": 3100,
+        "talkgroup": 31130,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31132,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31134,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31135,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31136,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31139,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 98003,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31131,
         "slot": 2,
         "mode": 0
       }
@@ -762,26 +792,6 @@
         "mode": 0
       },
       {
-        "talkgroup": 31621,
-        "slot": 2,
-        "mode": 0
-      },
-      {
-        "talkgroup": 93,
-        "slot": 1,
-        "mode": 0
-      },
-      {
-        "talkgroup": 31133,
-        "slot": 2,
-        "mode": 0
-      },
-      {
-        "talkgroup": 3100,
-        "slot": 1,
-        "mode": 0
-      },
-      {
         "talkgroup": 31130,
         "slot": 2,
         "mode": 0
@@ -793,6 +803,31 @@
       },
       {
         "talkgroup": 31139,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3147,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3101,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3102,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3112,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3215969,
         "slot": 2,
         "mode": 0
       }
@@ -855,11 +890,6 @@
     "location": "Sawnee Mountain, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
-      {
-        "talkgroup": 3113,
-        "slot": 2,
-        "mode": 1
-      },
       {
         "talkgroup": 31131,
         "slot": 2,
@@ -1042,6 +1072,11 @@
         "talkgroup": 3113,
         "slot": 1,
         "mode": 0
+      },
+      {
+        "talkgroup": 31266,
+        "slot": 1,
+        "mode": 0
       }
     ]
   },
@@ -1064,6 +1099,16 @@
         "talkgroup": 311340,
         "slot": 2,
         "mode": 0
+      },
+      {
+        "talkgroup": 31131,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31130,
+        "slot": 1,
+        "mode": 0
       }
     ]
   },
@@ -1077,22 +1122,17 @@
     "network": "Brandmeister",
     "talk_groups": [
       {
+        "talkgroup": 31266,
+        "slot": 1,
+        "mode": 0
+      },
+      {
         "talkgroup": 311340,
         "slot": 2,
         "mode": 0
       },
       {
         "talkgroup": 3113,
-        "slot": 1,
-        "mode": 0
-      },
-      {
-        "talkgroup": 91,
-        "slot": 1,
-        "mode": 0
-      },
-      {
-        "talkgroup": 3100,
         "slot": 1,
         "mode": 0
       }
@@ -1108,13 +1148,18 @@
     "network": "Brandmeister",
     "talk_groups": [
       {
+        "talkgroup": 311340,
+        "slot": 2,
+        "mode": 0
+      },
+      {
         "talkgroup": 3113,
         "slot": 1,
         "mode": 0
       },
       {
-        "talkgroup": 311340,
-        "slot": 2,
+        "talkgroup": 31266,
+        "slot": 1,
         "mode": 0
       }
     ]
@@ -1222,16 +1267,6 @@
         "talkgroup": 3113,
         "slot": 2,
         "mode": 0
-      },
-      {
-        "talkgroup": 31131,
-        "slot": 1,
-        "mode": 0
-      },
-      {
-        "talkgroup": 31139,
-        "slot": 2,
-        "mode": 0
       }
     ]
   },
@@ -1245,7 +1280,7 @@
     "network": "Brandmeister",
     "talk_groups": [
       {
-        "talkgroup": 31139,
+        "talkgroup": 3113,
         "slot": 2,
         "mode": 0
       }
