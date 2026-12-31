@@ -855,12 +855,12 @@
     "location": "Sawnee Mountain, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
-        {
+      {
         "talkgroup": 3113,
         "slot": 2,
         "mode": 1
       },
-            {
+      {
         "talkgroup": 31131,
         "slot": 2,
         "mode": 0
@@ -948,7 +948,7 @@
         "slot": 1,
         "mode": 0
       },
-       {
+      {
         "talkgroup": 31131,
         "slot": 2,
         "mode": 0
@@ -1011,7 +1011,6 @@
     "location": "Atlanta, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
-
       {
         "talkgroup": 31131,
         "slot": 1,
@@ -1147,6 +1146,69 @@
     ]
   },
   {
+    "peer_id": 314785,
+    "call": "W4MB",
+    "input": "446.800",
+    "output": "441.800",
+    "color_code": 1,
+    "location": "Kathleen, Georgia",
+    "network": "Brandmeister",
+    "notes": "",
+    "talk_groups": [
+      {
+        "talkgroup": 31135,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3113,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "peer_id": 313482,
+    "call": "W4PFT",
+    "input": "449.6",
+    "output": "444.6",
+    "color_code": "1",
+    "location": "Tiger, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 31131,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31134,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31139,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 311322,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 312486,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 313169,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
     "peer_id": 311337,
     "call": "WA4ASI",
     "input": "449.8",
@@ -1185,6 +1247,28 @@
       {
         "talkgroup": 31139,
         "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "peer_id": 314796,
+    "call": "WD4EMA",
+    "input": "445.650",
+    "output": "440.650",
+    "color_code": 1,
+    "location": "Chatsworth, Georgia",
+    "network": "Brandmeister",
+    "notes": "",
+    "talk_groups": [
+      {
+        "talkgroup": 31130,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31133,
+        "slot": 1,
         "mode": 0
       }
     ]
@@ -1281,50 +1365,6 @@
       {
         "talkgroup": 3113,
         "slot": 2,
-        "mode": 0
-      }
-    ]
-  },
-  {
-    "peer_id": 314785,
-    "call": "W4MB",
-    "input": "446.800",
-    "output": "441.800",
-    "color_code": 1,
-    "location": "Kathleen, Georgia",
-    "network": "Brandmeister",
-    "notes": "",
-    "talk_groups": [
-      {
-        "talkgroup": 31135,
-        "slot": 1,
-        "mode": 0
-      },
-      {
-        "talkgroup": 3113,
-        "slot": 2,
-        "mode": 0
-      }
-    ]
-  },
-  {
-    "peer_id": 314796,
-    "call": "WD4EMA",
-    "input": "445.650",
-    "output": "440.650",
-    "color_code": 1,
-    "location": "Chatsworth, Georgia",
-    "network": "Brandmeister",
-    "notes": "",
-    "talk_groups": [
-      {
-        "talkgroup": 31130,
-        "slot": 1,
-        "mode": 0
-      },
-      {
-        "talkgroup": 31133,
-        "slot": 1,
         "mode": 0
       }
     ]
