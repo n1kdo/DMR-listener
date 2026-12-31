@@ -388,6 +388,22 @@
     ]
   },
   {
+    "peer_id": 313987,
+    "call": "K8MDM",
+    "input": "902.075",
+    "output": "927.075",
+    "color_code": "1",
+    "location": "West Cobb, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 313987,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
     "peer_id": 313874,
     "call": "K9APD",
     "input": "449.325",
@@ -747,6 +763,77 @@
       {
         "talkgroup": 31656,
         "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "peer_id": 311428,
+    "call": "N4MPC",
+    "input": "449.9",
+    "output": "444.9",
+    "color_code": "1",
+    "location": "Marietta, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 3113,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31130,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31131,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31133,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31138,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 311340,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 311428,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 313142,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 314704,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3103298,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3113672,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3120610,
+        "slot": 1,
         "mode": 0
       }
     ]
