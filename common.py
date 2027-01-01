@@ -184,7 +184,7 @@ interesting_peers = {
     #314421: 'W4KST Marietta',
     314460: 'KE4PMP Vidalia',
     314469: 'N4TS Mountain City',
-    314591: 'KQ4DZY Gainesville',
+    #314591: 'KQ4DZY Gainesville',
     314785: 'WM4B Kathleen',
     314991: 'KF4DGN Homer',
     314995: 'K9PAL Grovetown',
@@ -273,7 +273,7 @@ site_name_to_network_map = {
     }
 
 """ 
-mapping of talkgroup name,t alkgroup number, description
+mapping of talkgroup name, talkgroup number, description
 """
 talk_groups = {}
 

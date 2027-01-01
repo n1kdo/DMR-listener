@@ -197,6 +197,39 @@
     ]
   },
   {
+    "id": 313369,
+    "status": -1,
+    "callsign": "K4QHR",
+    "rx": "447.1125",
+    "tx": "442.1125",
+    "colorcode": 7,
+    "location": "Kingsland, Georgia",
+    "network": "Brandmeister",
+    "notes": "",
+    "talk_groups": [
+      {
+        "talkgroup": 311307,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31121,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 310592,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 312801,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
     "id": 311308,
     "status": 1,
     "callsign": "K4VLD",
