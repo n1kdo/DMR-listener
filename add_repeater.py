@@ -80,7 +80,7 @@ def main():
     with open('repeaters.json', 'rb') as repeaters_data_file:
         repeaters = json.load(repeaters_data_file)
     logging.info(f'loaded {len(repeaters)} repeaters from file.')
-    peers_list = sorted([safe_int(repeater.get('peer_id') or '') for repeater in repeaters])
+    peers_list = sorted([safe_int(repeater.get('id') or '') for repeater in repeaters])
     updated = 0
 
     while True:
@@ -127,11 +127,12 @@ def main():
 
         if len(talk_groups) > 0:
             new_repeater = {
-                'peer_id': peer_id,
-                'call': (repeater_data.get('callsign') or '?').upper(),
-                'input': f'{rx}',
-                'output': f'{tx}',
-                'color_code': str(repeater_data.get('color_code') or '?'),
+                'id': peer_id,
+                'status': 1,
+                'callsign': (repeater_data.get('callsign') or '?').upper(),
+                'rx': f'{rx}',
+                'tx': f'{tx}',
+                'colorcode': str(repeater_data.get('color_code') or '?'),
                 'location': location,
                 'network': network,
                 'talk_groups': talk_groups,
@@ -143,7 +144,7 @@ def main():
             print(f'Not adding repeater {peer_id}, no talk groups.')
 
     if updated > 0:
-        repeaters.sort(key=lambda repeater: repeater['call'])
+        repeaters.sort(key=lambda repeater: repeater['callsign'])
         with open('repeaters.json', 'w') as data_file:
             json.dump(repeaters, data_file, indent=2)
     print(f'added {updated} repeaters')

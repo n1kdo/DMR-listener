@@ -676,7 +676,7 @@ async def main():
 
     logging.info(f'loaded {len(repeaters)} repeaters from file.')
     for repeater in repeaters:
-        repeaters_by_id[repeater['peer_id']] = repeater
+        repeaters_by_id[repeater['id']] = repeater
 
     aloop = asyncio.get_event_loop()
     # start the background tasks once; they survive reconnects

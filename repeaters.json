@@ -1,11 +1,11 @@
 [
   {
-    "peer_id": 311336,
-    "status": 1,
-    "call": "AI1U",
-    "input": "447.7",
-    "output": "442.7",
-    "color_code": 1,
+    "id": 311336,
+    "status": -1,
+    "callsign": "AI1U",
+    "rx": "447.7",
+    "tx": "442.7",
+    "colorcode": 1,
     "location": "Lawrenceville, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -22,12 +22,12 @@
     ]
   },
   {
-    "peer_id": 313269,
+    "id": 313269,
     "status": 1,
-    "call": "AI1U",
-    "input": "447.6",
-    "output": "442.6",
-    "color_code": 3,
+    "callsign": "AI1U",
+    "rx": "447.6",
+    "tx": "442.6",
+    "colorcode": 3,
     "location": "Snellville, Georgia",
     "network": "",
     "notes": "not networked?",
@@ -45,12 +45,12 @@
     ]
   },
   {
-    "peer_id": 311326,
+    "id": 311326,
     "status": 1,
-    "call": "AI1U",
-    "input": "447.5375",
-    "output": "442.5375",
-    "color_code": 7,
+    "callsign": "AI1U",
+    "rx": "447.5375",
+    "tx": "442.5375",
+    "colorcode": 7,
     "location": "Lawrenceville, Georgia",
     "network": "",
     "notes": "not networked?",
@@ -68,12 +68,49 @@
     ]
   },
   {
-    "peer_id": 311639,
+    "id": 312074,
     "status": 1,
-    "call": "K4EGA",
-    "input": "449.425",
-    "output": "444.425",
-    "color_code": "1",
+    "callsign": "K4CGA",
+    "rx": "447.675",
+    "tx": "442.675",
+    "colorcode": "1",
+    "location": "Dallas, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 3113,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31130,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31131,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31134,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3172582,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "id": 311639,
+    "status": 1,
+    "callsign": "K4EGA",
+    "rx": "449.425",
+    "tx": "444.425",
+    "colorcode": "1",
     "location": "Eatonton, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -95,12 +132,12 @@
     ]
   },
   {
-    "peer_id": 313248,
+    "id": 313248,
     "status": 1,
-    "call": "K4IO",
-    "input": "448.125",
-    "output": "443.125",
-    "color_code": 2,
+    "callsign": "K4IO",
+    "rx": "448.125",
+    "tx": "443.125",
+    "colorcode": 2,
     "location": "Mansfield, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -127,12 +164,12 @@
     ]
   },
   {
-    "peer_id": 311318,
-    "status": 1,
-    "call": "K4QHR",
-    "input": "447.1125",
-    "output": "442.1125",
-    "color_code": 7,
+    "id": 311318,
+    "status": -1,
+    "callsign": "K4QHR",
+    "rx": "447.1125",
+    "tx": "442.1125",
+    "colorcode": 7,
     "location": "Kingsland, Georgia",
     "network": "Brandmeister",
     "notes": "",
@@ -160,12 +197,12 @@
     ]
   },
   {
-    "peer_id": 311308,
+    "id": 311308,
     "status": 1,
-    "call": "K4VLD",
-    "input": "147.675",
-    "output": "147.075",
-    "color_code": 1,
+    "callsign": "K4VLD",
+    "rx": "147.675",
+    "tx": "147.075",
+    "colorcode": 1,
     "location": "Valdosta, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -192,12 +229,12 @@
     ]
   },
   {
-    "peer_id": 310466,
+    "id": 310466,
     "status": 1,
-    "call": "K4VYX",
-    "input": "447.8125",
-    "output": "442.8125",
-    "color_code": 3,
+    "callsign": "K4VYX",
+    "rx": "447.8125",
+    "tx": "442.8125",
+    "colorcode": 3,
     "location": "Savannah, Georgia",
     "network": "DMR-SE",
     "notes": "",
@@ -335,12 +372,12 @@
     ]
   },
   {
-    "peer_id": 310051,
+    "id": 310051,
     "status": 1,
-    "call": "K5TEX",
-    "input": "902.950",
-    "output": "927.950",
-    "color_code": 1,
+    "callsign": "K5TEX",
+    "rx": "902.950",
+    "tx": "927.950",
+    "colorcode": 1,
     "location": "Free Home, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -397,12 +434,12 @@
     ]
   },
   {
-    "peer_id": 313987,
+    "id": 313987,
     "status": 1,
-    "call": "K8MDM",
-    "input": "902.075",
-    "output": "927.075",
-    "color_code": "1",
+    "callsign": "K8MDM",
+    "rx": "902.075",
+    "tx": "927.075",
+    "colorcode": "1",
     "location": "West Cobb, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -414,12 +451,12 @@
     ]
   },
   {
-    "peer_id": 313874,
+    "id": 313874,
     "status": 0,
-    "call": "K9APD",
-    "input": "449.325",
-    "output": "444.325",
-    "color_code": 1,
+    "callsign": "K9APD",
+    "rx": "449.325",
+    "tx": "444.325",
+    "colorcode": 1,
     "location": "Waleska, Georgia",
     "network": "Brandmeister",
     "notes": "",
@@ -462,12 +499,12 @@
     ]
   },
   {
-    "peer_id": 311322,
+    "id": 311322,
     "status": 1,
-    "call": "KA3JIJ",
-    "input": "449.95",
-    "output": "444.95",
-    "color_code": 1,
+    "callsign": "KA3JIJ",
+    "rx": "449.95",
+    "tx": "444.95",
+    "colorcode": 1,
     "location": "Wauka Mountain, Clermont, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -484,12 +521,44 @@
     ]
   },
   {
-    "peer_id": 312284,
+    "id": 311436,
     "status": 1,
-    "call": "KD4IEZ",
-    "input": "449.7875",
-    "output": "444.7875",
-    "color_code": 1,
+    "callsign": "KA3JIJ",
+    "rx": "144.71",
+    "tx": "145.31",
+    "colorcode": "1",
+    "location": "Gainesville, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 93,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31131,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3113,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 311322,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "id": 312284,
+    "status": 1,
+    "callsign": "KD4IEZ",
+    "rx": "449.7875",
+    "tx": "444.7875",
+    "colorcode": 1,
     "location": "Dublin, Georgia",
     "network": "DMR-SE",
     "talk_groups": [
@@ -516,12 +585,29 @@
     ]
   },
   {
-    "peer_id": 311314,
+    "id": 312359,
     "status": 1,
-    "call": "KD4KHO",
-    "input": "439.4",
-    "output": "434.4",
-    "color_code": 3,
+    "callsign": "KD4IEZ",
+    "rx": "146.73",
+    "tx": "147.33",
+    "colorcode": "1",
+    "location": "Dublin, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 310592,
+        "slot": 1,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "id": 311314,
+    "status": -1,
+    "callsign": "KD4KHO",
+    "rx": "439.4",
+    "tx": "434.4",
+    "colorcode": 3,
     "location": "Canton, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -538,12 +624,12 @@
     ]
   },
   {
-    "peer_id": 311338,
+    "id": 311338,
     "status": 1,
-    "call": "KD4Z",
-    "input": "447.975",
-    "output": "442.975",
-    "color_code": 1,
+    "callsign": "KD4Z",
+    "rx": "447.975",
+    "tx": "442.975",
+    "colorcode": 1,
     "location": "Sweat Mountain, Marietta, Georgia",
     "network": "Brandmeister",
     "notes": "Any Brandmeister talk group may be activated on Time Slot 2",
@@ -566,12 +652,39 @@
     ]
   },
   {
-    "peer_id": 311329,
+    "id": 312429,
     "status": 1,
-    "call": "KE4UAS",
-    "input": "449.875",
-    "output": "444.875",
-    "color_code": 1,
+    "callsign": "KE4RJI",
+    "rx": "449.875",
+    "tx": "444.875",
+    "colorcode": "1",
+    "location": "Tifton, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 3113,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31130,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31132,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "id": 311329,
+    "status": 1,
+    "callsign": "KE4UAS",
+    "rx": "449.875",
+    "tx": "444.875",
+    "colorcode": 1,
     "location": "McDonough, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -593,12 +706,34 @@
     ]
   },
   {
-    "peer_id": 310592,
+    "id": 314991,
     "status": 1,
-    "call": "KG4BKO",
-    "input": "449.9875",
-    "output": "444.9875",
-    "color_code": 1,
+    "callsign": "KF4DGN",
+    "rx": "448.4",
+    "tx": "443.4",
+    "colorcode": "1",
+    "location": "Homer, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 311322,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 314991,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "id": 310592,
+    "status": 1,
+    "callsign": "KG4BKO",
+    "rx": "449.9875",
+    "tx": "444.9875",
+    "colorcode": 1,
     "location": "Vidalia, Georgia",
     "network": "DMR-SE",
     "talk_groups": [
@@ -635,12 +770,12 @@
     ]
   },
   {
-    "peer_id": 311350,
+    "id": 311350,
     "status": 1,
-    "call": "KM4DND",
-    "input": "449.025",
-    "output": "444.025",
-    "color_code": 3,
+    "callsign": "KM4DND",
+    "rx": "449.025",
+    "tx": "444.025",
+    "colorcode": 3,
     "location": "Waycross, Georgia",
     "network": "DMR-SE",
     "notes": "",
@@ -693,12 +828,12 @@
     ]
   },
   {
-    "peer_id": 312444,
+    "id": 312444,
     "status": 1,
-    "call": "KZ4FOX",
-    "input": "445.6625",
-    "output": "440.6625",
-    "color_code": 5,
+    "callsign": "KZ4FOX",
+    "rx": "445.6625",
+    "tx": "440.6625",
+    "colorcode": 9,
     "location": "Athens, Georgia",
     "network": "Brandmeister",
     "notes": "This is a full-time DMR repeater connected to the Brandmeister network. Both time slots can access any talk group connected to that network.",
@@ -766,12 +901,12 @@
     ]
   },
   {
-    "peer_id": 312384,
-    "status": 1,
-    "call": "KZ4FOX",
-    "input": "447.375",
-    "output": "442.375",
-    "color_code": 2,
+    "id": 312384,
+    "status": -1,
+    "callsign": "KZ4FOX",
+    "rx": "447.375",
+    "tx": "442.375",
+    "colorcode": 2,
     "location": "Athens, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -788,12 +923,12 @@
     ]
   },
   {
-    "peer_id": 311428,
+    "id": 311428,
     "status": 1,
-    "call": "N4MPC",
-    "input": "449.9",
-    "output": "444.9",
-    "color_code": "1",
+    "callsign": "N4MPC",
+    "rx": "449.9",
+    "tx": "444.9",
+    "colorcode": "1",
     "location": "Marietta, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -860,12 +995,12 @@
     ]
   },
   {
-    "peer_id": 310558,
-    "status": 1,
-    "call": "N4MSE",
-    "input": "447.575",
-    "output": "442.575",
-    "color_code": "1",
+    "id": 310558,
+    "status": -1,
+    "callsign": "N4MSE",
+    "rx": "447.575",
+    "tx": "442.575",
+    "colorcode": "1",
     "location": "Hilton Head Island, South Carolina",
     "network": "Brandmeister",
     "talk_groups": [
@@ -887,12 +1022,12 @@
     ]
   },
   {
-    "peer_id": 312243,
+    "id": 312243,
     "status": 1,
-    "call": "N4RMG",
-    "input": "447.2375",
-    "output": "442.2375",
-    "color_code": 1,
+    "callsign": "N4RMG",
+    "rx": "447.2375",
+    "tx": "442.2375",
+    "colorcode": 1,
     "location": "Mt. Alto, Rome, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -944,12 +1079,12 @@
     ]
   },
   {
-    "peer_id": 312732,
+    "id": 312732,
     "status": 1,
-    "call": "N4SFU",
-    "input": "448.5625",
-    "output": "443.5625",
-    "color_code": "1",
+    "callsign": "N4SFU",
+    "rx": "448.5625",
+    "tx": "443.5625",
+    "colorcode": "1",
     "location": "Twin City, Georgia",
     "network": "DMR-MARC",
     "talk_groups": [
@@ -976,12 +1111,12 @@
     ]
   },
   {
-    "peer_id": 311321,
+    "id": 311321,
     "status": 1,
-    "call": "N4TAW",
-    "input": "448.7375",
-    "output": "443.7375",
-    "color_code": 3,
+    "callsign": "N4TAW",
+    "rx": "448.7375",
+    "tx": "443.7375",
+    "colorcode": 3,
     "location": "Between, Georgia",
     "network": "",
     "notes": "not networked?",
@@ -994,12 +1129,131 @@
     ]
   },
   {
-    "peer_id": 311637,
+    "id": 314469,
     "status": 1,
-    "call": "NG4RF",
-    "input": "447.1125",
-    "output": "442.1125",
-    "color_code": 1,
+    "callsign": "N4TS",
+    "rx": "448.15",
+    "tx": "443.15",
+    "colorcode": "1",
+    "location": "Mountain City, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 31131,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31134,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31139,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 311322,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 312486,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 313169,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "id": 310314,
+    "status": 1,
+    "callsign": "N5FL",
+    "rx": "423.975",
+    "tx": "428.975",
+    "colorcode": "1",
+    "location": "Free Home, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 31130,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31131,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31134,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31139,
+        "slot": 1,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3166,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3167,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 30234,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31151,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 31900,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 310593,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 311340,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 314822,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 314887,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "id": 311637,
+    "status": 1,
+    "callsign": "NG4RF",
+    "rx": "447.1125",
+    "tx": "442.1125",
+    "colorcode": 1,
     "location": "Sawnee Mountain, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -1016,12 +1270,12 @@
     ]
   },
   {
-    "peer_id": 311307,
+    "id": 311307,
     "status": 1,
-    "call": "W1KFR",
-    "input": "449.625",
-    "output": "444.625",
-    "color_code": 3,
+    "callsign": "W1KFR",
+    "rx": "449.625",
+    "tx": "444.625",
+    "colorcode": 3,
     "location": "Kingsland, Georgia",
     "network": "DMR-SE",
     "notes": "",
@@ -1079,12 +1333,12 @@
     ]
   },
   {
-    "peer_id": 313142,
+    "id": 313142,
     "status": 1,
-    "call": "W4BOC",
-    "input": "446.8125",
-    "output": "441.8125",
-    "color_code": 1,
+    "callsign": "W4BOC",
+    "rx": "446.8125",
+    "tx": "441.8125",
+    "colorcode": 1,
     "location": "Stone Mountain, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -1101,13 +1355,13 @@
     ]
   },
   {
-    "peer_id": 313169,
-    "status": 1,
-    "call": "W4CMB",
-    "input": "448.2",
-    "output": "443.2",
-    "color_code": 1,
-    "location": "Lavonia, Georgia",
+    "id": 313169,
+    "status": -1,
+    "callsign": "W4CMB",
+    "rx": "448.2",
+    "tx": "443.2",
+    "colorcode": 1,
+    "location": "Carnesville, Georgia",
     "network": "Brandmeister",
     "notes": "Any Brandmeister talk group may be activated on Time Slot 2",
     "talk_groups": [
@@ -1149,12 +1403,12 @@
     ]
   },
   {
-    "peer_id": 310371,
+    "id": 310371,
     "status": 1,
-    "call": "W4DOC",
-    "input": "449.825",
-    "output": "444.825",
-    "color_code": 10,
+    "callsign": "W4DOC",
+    "rx": "449.825",
+    "tx": "444.825",
+    "colorcode": 10,
     "location": "Atlanta, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -1171,12 +1425,12 @@
     ]
   },
   {
-    "peer_id": 310295,
+    "id": 310295,
     "status": 1,
-    "call": "W4KIP",
-    "input": "146.13",
-    "output": "146.73",
-    "color_code": 1,
+    "callsign": "W4KIP",
+    "rx": "146.13",
+    "tx": "146.73",
+    "colorcode": 1,
     "location": "Sweat Mountain, Marietta, Georgia",
     "network": "Brandmeister",
     "notes": "Any Brandmeister talk group may be activated on Time Slot 1",
@@ -1199,12 +1453,12 @@
     ]
   },
   {
-    "peer_id": 311340,
+    "id": 311340,
     "status": 1,
-    "call": "W4KIP",
-    "input": "449.775",
-    "output": "444.775",
-    "color_code": 1,
+    "callsign": "W4KIP",
+    "rx": "449.775",
+    "tx": "444.775",
+    "colorcode": 1,
     "location": "Sweat Mountain, Marietta, Georgia",
     "network": "Brandmeister",
     "notes": "Any Brandmeister talk group may be activated on Time Slot 1",
@@ -1232,12 +1486,12 @@
     ]
   },
   {
-    "peer_id": 311344,
+    "id": 311344,
     "status": 1,
-    "call": "W4KIP",
-    "input": "449.9375",
-    "output": "444.9375",
-    "color_code": 1,
+    "callsign": "W4KIP",
+    "rx": "449.9375",
+    "tx": "444.9375",
+    "colorcode": 1,
     "location": "Atlanta, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -1259,12 +1513,12 @@
     ]
   },
   {
-    "peer_id": 311343,
+    "id": 311343,
     "status": 1,
-    "call": "W4KIP",
-    "input": "449.05",
-    "output": "444.05",
-    "color_code": "1",
+    "callsign": "W4KIP",
+    "rx": "449.05",
+    "tx": "444.05",
+    "colorcode": "1",
     "location": "Waleska, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -1286,13 +1540,13 @@
     ]
   },
   {
-    "peer_id": 310969,
-    "status": 1,
-    "call": "W4KST",
-    "input": "448.275",
-    "output": "443.275",
-    "color_code": 7,
-    "location": "KSU Campus, Marietta, Georgia",
+    "id": 310969,
+    "status": -1,
+    "callsign": "W4KST",
+    "rx": "448.275",
+    "tx": "443.275",
+    "colorcode": 7,
+    "location": "Atlanta, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
       {
@@ -1313,12 +1567,12 @@
     ]
   },
   {
-    "peer_id": 314785,
-    "status": 1,
-    "call": "W4MB",
-    "input": "446.800",
-    "output": "441.800",
-    "color_code": 1,
+    "id": 314785,
+    "status": -1,
+    "callsign": "W4MB",
+    "rx": "446.800",
+    "tx": "441.800",
+    "colorcode": 1,
     "location": "Kathleen, Georgia",
     "network": "Brandmeister",
     "notes": "",
@@ -1336,12 +1590,12 @@
     ]
   },
   {
-    "peer_id": 313482,
+    "id": 313482,
     "status": 1,
-    "call": "W4PFT",
-    "input": "449.6",
-    "output": "444.6",
-    "color_code": "1",
+    "callsign": "W4PFT",
+    "rx": "449.6",
+    "tx": "444.6",
+    "colorcode": "1",
     "location": "Tiger, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -1378,12 +1632,12 @@
     ]
   },
   {
-    "peer_id": 311337,
+    "id": 311337,
     "status": 1,
-    "call": "WA4ASI",
-    "input": "449.8",
-    "output": "444.8",
-    "color_code": 2,
+    "callsign": "WA4ASI",
+    "rx": "449.8",
+    "tx": "444.8",
+    "colorcode": 2,
     "location": "Covington, Georgia",
     "network": "Brandmeister",
     "notes": "Any Brandmeister talk group may be activated on Time Slot  1 or 2",
@@ -1396,12 +1650,12 @@
     ]
   },
   {
-    "peer_id": 311563,
+    "id": 311563,
     "status": 1,
-    "call": "WA4ASI",
-    "input": "146.325",
-    "output": "146.925",
-    "color_code": 2,
+    "callsign": "WA4ASI",
+    "rx": "146.325",
+    "tx": "146.925",
+    "colorcode": 2,
     "location": "Covington, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -1413,12 +1667,12 @@
     ]
   },
   {
-    "peer_id": 314796,
+    "id": 314796,
     "status": 0,
-    "call": "WD4EMA",
-    "input": "445.650",
-    "output": "440.650",
-    "color_code": 1,
+    "callsign": "WD4EMA",
+    "rx": "445.650",
+    "tx": "440.650",
+    "colorcode": 1,
     "location": "Chatsworth, Georgia",
     "network": "Brandmeister",
     "notes": "",
@@ -1436,12 +1690,12 @@
     ]
   },
   {
-    "peer_id": 311348,
+    "id": 311348,
     "status": 1,
-    "call": "WR4SG",
-    "input": "447.7125",
-    "output": "442.7125",
-    "color_code": 1,
+    "callsign": "WR4SG",
+    "rx": "447.7125",
+    "tx": "442.7125",
+    "colorcode": 1,
     "location": "Valdosta, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
@@ -1468,12 +1722,12 @@
     ]
   },
   {
-    "peer_id": 312477,
+    "id": 312477,
     "status": 1,
-    "call": "WX4EMA",
-    "input": "448.075",
-    "output": "443.075",
-    "color_code": 7,
+    "callsign": "WX4EMA",
+    "rx": "448.075",
+    "tx": "443.075",
+    "colorcode": 7,
     "location": "Macon, Georgia",
     "network": "Brandmeister",
     "notes": "",
@@ -1491,13 +1745,40 @@
     ]
   },
   {
-    "peer_id": 313182,
+    "id": 315156,
     "status": 1,
-    "call": "WX4PCH",
-    "input": "449.3125",
-    "output": "444.3125",
-    "color_code": 7,
-    "location": "Ft. Valley, Georgia",
+    "callsign": "WX4NN",
+    "rx": "449.325",
+    "tx": "444.325",
+    "colorcode": "6",
+    "location": "Waleska, Georgia",
+    "network": "Brandmeister",
+    "talk_groups": [
+      {
+        "talkgroup": 3211195,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3214301,
+        "slot": 2,
+        "mode": 0
+      },
+      {
+        "talkgroup": 3215969,
+        "slot": 2,
+        "mode": 0
+      }
+    ]
+  },
+  {
+    "id": 313182,
+    "status": 1,
+    "callsign": "WX4PCH",
+    "rx": "449.3125",
+    "tx": "444.3125",
+    "colorcode": 7,
+    "location": "Powersville, Georgia",
     "network": "Brandmeister",
     "talk_groups": [
       {
@@ -1513,12 +1794,12 @@
     ]
   },
   {
-    "peer_id": 312779,
-    "status": 1,
-    "call": "WY4EMA",
-    "input": "445.575",
-    "output": "440.575",
-    "color_code": 1,
+    "id": 312779,
+    "status": -1,
+    "callsign": "WY4EMA",
+    "rx": "445.575",
+    "tx": "440.575",
+    "colorcode": 1,
     "location": "Kathleen, Georgia",
     "network": "Brandmeister",
     "notes": "",

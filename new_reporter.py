@@ -295,26 +295,30 @@ color: black;
         htmlfile.write('<div class="copying">' + copying + '</div>\n')
         htmlfile.write('<div class="tabs">\n')
         ctr = 1
-        sorted_repeaters = sorted(repeaters, key=lambda repeater: repeater['call'])
+        sorted_repeaters = sorted(repeaters, key=lambda repeater: repeater['callsign'])
         for repeater in sorted_repeaters:
+            status = repeater.get('status', 0)
+            if status != 1:
+                logging.warning(f'Not reporting repeater {repeater["id"]} {repeater["callsign"]} because it has status 0.')
+                continue
             last_heard = repeater.get('last_heard')
             notes = repeater.get('notes')
             if last_heard is None and notes is None:
-                logging.warning(f'Not reporting repeater {repeater["peer_id"]} {repeater["call"]} because it has not been seen.')
+                logging.warning(f'Not reporting repeater {repeater["id"]} {repeater["callsign"]} because it has not been seen.')
                 continue
             htmlfile.write('<div class="tab">\n')
             htmlfile.write('<input type="checkbox" id="chck{}">\n'.format(ctr))
-            rptr = html.escape('{} {} {} {}'.format(repeater['call'],
-                                                    repeater['output'],
+            rptr = html.escape('{} {} {} {}'.format(repeater['callsign'],
+                                                    repeater['tx'],
                                                     repeater['location'],
-                                                    repeater['peer_id']))
+                                                    repeater['id']))
             if last_heard is None:
                 htmlfile.write('<label class="tab-label red" for="chck{}">{} (not heard)</label>\n'.format(ctr, rptr))
             else:
                 htmlfile.write('<label class="tab-label" for="chck{}">{}</label>\n'.format(ctr, rptr))
             htmlfile.write('<div class="tab-content">\n')
             htmlfile.write('<table class="talk-groups-table">\n')
-            info = html.escape('{} {} {} {} CC {} {}'.format(repeater['call'], repeater['location'], repeater['output'], repeater['input'], repeater['color_code'], repeater['network']))
+            info = html.escape('{} {} {} {} CC {} {}'.format(repeater['callsign'], repeater['location'], repeater['tx'], repeater['rx'], repeater['colorcode'], repeater['network']))
             htmlfile.write('<tr><th colspan="4" class="rptr-info">{}</th></tr>\n'.format(info))
             if last_heard is not None:
                 last_heard = 'Last Heard ' + last_heard.strftime("%Y-%m-%d %H:%M:%S")
@@ -335,7 +339,7 @@ color: black;
                         talk_group_data = None
                     if talk_group_data is None:
                         if tg_number < 99999:
-                            logging.warning(f'missing talk group data for tg {tg_number} on peer {repeater["peer_id"]} network {repeater["network"]}')
+                            logging.warning(f'missing talk group data for tg {tg_number} on peer {repeater["id"]} network {repeater["network"]}')
                         talk_group_data = {'description': f'Unknown talk group {tg_number}', 'tg': str(tg_number)}
                     if tg_timeslot == ts:
                         if tg_mode == 0:
@@ -448,7 +452,7 @@ def validate_repeater_data(repeaters_list, peers_list):
         if 310000 <= peer_id <= 319999:
             repeater_found = False
             for repeater in repeaters_list:
-                if int(repeater['peer_id']) == peer_id:
+                if int(repeater['id']) == peer_id:
                     if repeater['network'] != 'Brandmeister':
                         repeater_talk_groups = repeater['talk_groups']
                         peer_talk_groups = peer['talk_groups']
