@@ -1,6 +1,7 @@
 [
   {
     "peer_id": 311336,
+    "status": 1,
     "call": "AI1U",
     "input": "447.7",
     "output": "442.7",
@@ -22,6 +23,7 @@
   },
   {
     "peer_id": 313269,
+    "status": 1,
     "call": "AI1U",
     "input": "447.6",
     "output": "442.6",
@@ -44,6 +46,7 @@
   },
   {
     "peer_id": 311326,
+    "status": 1,
     "call": "AI1U",
     "input": "447.5375",
     "output": "442.5375",
@@ -66,6 +69,7 @@
   },
   {
     "peer_id": 311639,
+    "status": 1,
     "call": "K4EGA",
     "input": "449.425",
     "output": "444.425",
@@ -92,6 +96,7 @@
   },
   {
     "peer_id": 313248,
+    "status": 1,
     "call": "K4IO",
     "input": "448.125",
     "output": "443.125",
@@ -123,6 +128,7 @@
   },
   {
     "peer_id": 311318,
+    "status": 1,
     "call": "K4QHR",
     "input": "447.1125",
     "output": "442.1125",
@@ -155,6 +161,7 @@
   },
   {
     "peer_id": 311308,
+    "status": 1,
     "call": "K4VLD",
     "input": "147.675",
     "output": "147.075",
@@ -186,6 +193,7 @@
   },
   {
     "peer_id": 310466,
+    "status": 1,
     "call": "K4VYX",
     "input": "447.8125",
     "output": "442.8125",
@@ -328,6 +336,7 @@
   },
   {
     "peer_id": 310051,
+    "status": 1,
     "call": "K5TEX",
     "input": "902.950",
     "output": "927.950",
@@ -389,6 +398,7 @@
   },
   {
     "peer_id": 313987,
+    "status": 1,
     "call": "K8MDM",
     "input": "902.075",
     "output": "927.075",
@@ -405,6 +415,7 @@
   },
   {
     "peer_id": 313874,
+    "status": 0,
     "call": "K9APD",
     "input": "449.325",
     "output": "444.325",
@@ -452,6 +463,7 @@
   },
   {
     "peer_id": 311322,
+    "status": 1,
     "call": "KA3JIJ",
     "input": "449.95",
     "output": "444.95",
@@ -473,6 +485,7 @@
   },
   {
     "peer_id": 312284,
+    "status": 1,
     "call": "KD4IEZ",
     "input": "449.7875",
     "output": "444.7875",
@@ -504,6 +517,7 @@
   },
   {
     "peer_id": 311314,
+    "status": 1,
     "call": "KD4KHO",
     "input": "439.4",
     "output": "434.4",
@@ -525,6 +539,7 @@
   },
   {
     "peer_id": 311338,
+    "status": 1,
     "call": "KD4Z",
     "input": "447.975",
     "output": "442.975",
@@ -552,6 +567,7 @@
   },
   {
     "peer_id": 311329,
+    "status": 1,
     "call": "KE4UAS",
     "input": "449.875",
     "output": "444.875",
@@ -578,6 +594,7 @@
   },
   {
     "peer_id": 310592,
+    "status": 1,
     "call": "KG4BKO",
     "input": "449.9875",
     "output": "444.9875",
@@ -619,6 +636,7 @@
   },
   {
     "peer_id": 311350,
+    "status": 1,
     "call": "KM4DND",
     "input": "449.025",
     "output": "444.025",
@@ -676,6 +694,7 @@
   },
   {
     "peer_id": 312444,
+    "status": 1,
     "call": "KZ4FOX",
     "input": "445.6625",
     "output": "440.6625",
@@ -748,6 +767,7 @@
   },
   {
     "peer_id": 312384,
+    "status": 1,
     "call": "KZ4FOX",
     "input": "447.375",
     "output": "442.375",
@@ -769,6 +789,7 @@
   },
   {
     "peer_id": 311428,
+    "status": 1,
     "call": "N4MPC",
     "input": "449.9",
     "output": "444.9",
@@ -840,6 +861,7 @@
   },
   {
     "peer_id": 310558,
+    "status": 1,
     "call": "N4MSE",
     "input": "447.575",
     "output": "442.575",
@@ -866,6 +888,7 @@
   },
   {
     "peer_id": 312243,
+    "status": 1,
     "call": "N4RMG",
     "input": "447.2375",
     "output": "442.2375",
@@ -922,6 +945,7 @@
   },
   {
     "peer_id": 312732,
+    "status": 1,
     "call": "N4SFU",
     "input": "448.5625",
     "output": "443.5625",
@@ -953,6 +977,7 @@
   },
   {
     "peer_id": 311321,
+    "status": 1,
     "call": "N4TAW",
     "input": "448.7375",
     "output": "443.7375",
@@ -970,6 +995,7 @@
   },
   {
     "peer_id": 311637,
+    "status": 1,
     "call": "NG4RF",
     "input": "447.1125",
     "output": "442.1125",
@@ -991,6 +1017,7 @@
   },
   {
     "peer_id": 311307,
+    "status": 1,
     "call": "W1KFR",
     "input": "449.625",
     "output": "444.625",
@@ -1053,6 +1080,7 @@
   },
   {
     "peer_id": 313142,
+    "status": 1,
     "call": "W4BOC",
     "input": "446.8125",
     "output": "441.8125",
@@ -1074,6 +1102,7 @@
   },
   {
     "peer_id": 313169,
+    "status": 1,
     "call": "W4CMB",
     "input": "448.2",
     "output": "443.2",
@@ -1121,6 +1150,7 @@
   },
   {
     "peer_id": 310371,
+    "status": 1,
     "call": "W4DOC",
     "input": "449.825",
     "output": "444.825",
@@ -1142,6 +1172,7 @@
   },
   {
     "peer_id": 310295,
+    "status": 1,
     "call": "W4KIP",
     "input": "146.13",
     "output": "146.73",
@@ -1169,6 +1200,7 @@
   },
   {
     "peer_id": 311340,
+    "status": 1,
     "call": "W4KIP",
     "input": "449.775",
     "output": "444.775",
@@ -1201,6 +1233,7 @@
   },
   {
     "peer_id": 311344,
+    "status": 1,
     "call": "W4KIP",
     "input": "449.9375",
     "output": "444.9375",
@@ -1227,6 +1260,7 @@
   },
   {
     "peer_id": 311343,
+    "status": 1,
     "call": "W4KIP",
     "input": "449.05",
     "output": "444.05",
@@ -1253,6 +1287,7 @@
   },
   {
     "peer_id": 310969,
+    "status": 1,
     "call": "W4KST",
     "input": "448.275",
     "output": "443.275",
@@ -1279,6 +1314,7 @@
   },
   {
     "peer_id": 314785,
+    "status": 1,
     "call": "W4MB",
     "input": "446.800",
     "output": "441.800",
@@ -1301,6 +1337,7 @@
   },
   {
     "peer_id": 313482,
+    "status": 1,
     "call": "W4PFT",
     "input": "449.6",
     "output": "444.6",
@@ -1342,6 +1379,7 @@
   },
   {
     "peer_id": 311337,
+    "status": 1,
     "call": "WA4ASI",
     "input": "449.8",
     "output": "444.8",
@@ -1359,6 +1397,7 @@
   },
   {
     "peer_id": 311563,
+    "status": 1,
     "call": "WA4ASI",
     "input": "146.325",
     "output": "146.925",
@@ -1375,6 +1414,7 @@
   },
   {
     "peer_id": 314796,
+    "status": 0,
     "call": "WD4EMA",
     "input": "445.650",
     "output": "440.650",
@@ -1397,6 +1437,7 @@
   },
   {
     "peer_id": 311348,
+    "status": 1,
     "call": "WR4SG",
     "input": "447.7125",
     "output": "442.7125",
@@ -1428,6 +1469,7 @@
   },
   {
     "peer_id": 312477,
+    "status": 1,
     "call": "WX4EMA",
     "input": "448.075",
     "output": "443.075",
@@ -1450,6 +1492,7 @@
   },
   {
     "peer_id": 313182,
+    "status": 1,
     "call": "WX4PCH",
     "input": "449.3125",
     "output": "444.3125",
@@ -1471,6 +1514,7 @@
   },
   {
     "peer_id": 312779,
+    "status": 1,
     "call": "WY4EMA",
     "input": "445.575",
     "output": "440.575",

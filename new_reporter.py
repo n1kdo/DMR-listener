@@ -304,7 +304,10 @@ color: black;
                 continue
             htmlfile.write('<div class="tab">\n')
             htmlfile.write('<input type="checkbox" id="chck{}">\n'.format(ctr))
-            rptr = html.escape('{} {} {}'.format(repeater['call'], repeater['output'], repeater['location']))
+            rptr = html.escape('{} {} {} {}'.format(repeater['call'],
+                                                    repeater['output'],
+                                                    repeater['location'],
+                                                    repeater['peer_id']))
             if last_heard is None:
                 htmlfile.write('<label class="tab-label red" for="chck{}">{} (not heard)</label>\n'.format(ctr, rptr))
             else:
