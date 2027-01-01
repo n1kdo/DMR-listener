@@ -7,6 +7,7 @@ import logging
 import requests
 import time
 
+from common import interesting_peer_ids
 
 def safe_int(s):
     if isinstance(s, int):
@@ -51,44 +52,77 @@ def query_brandmeister_talkgroups(repeater_id):
     return data
 
 
+def compare_with_interesting(repeaters):
+    repeaters_map = {}
+    for repeater in repeaters:
+        status = repeater['status']
+        peer_id = repeater['id']
+        repeaters_map[peer_id] = repeater
+        if status == 1:
+            if peer_id not in interesting_peer_ids:
+                print(f'repeater {peer_id} is not interesting.')
+
+    for interesting in interesting_peer_ids:
+        if interesting not in repeaters_map:
+            print(f'No repeater found for peer id {interesting}')
+            repeater_data = query_radioid_net(interesting)
+            print(f'{interesting} {repeater_data["callsign"]} {repeater_data["ipsc_network"]} {repeater_data["city"]}')
+            print(repeater_data)
+            print()
+
+
+
+
 def main():
-
-
     with open('repeaters.json', 'rb') as repeaters_data_file:
         repeaters = json.load(repeaters_data_file)
 
     updated = 0
     logging.info(f'loaded {len(repeaters)} repeaters from file.')
 
+    compare_with_interesting(repeaters)
+
     for repeater in repeaters:
-        print(f'looking at #{repeater.get("peer_id")} {repeater.get("call")}')
-        peer_id = safe_int(repeater.get('peer_id') or -1)
+        status = repeater.get('status', 0)
+        if status != 1:
+            # logging.warning(f'Not validating {repeater["id"]} {repeater["callsign"]} because it has status {status}.')
+            continue
+        print(f'looking at #{repeater.get("id")} {repeater.get("callsign")}')
+        peer_id = safe_int(repeater.get('id') or -1)
         if peer_id > 0:
             dirty = False
             repeater_data = query_radioid_net(peer_id)
             if repeater_data is None:
                 print(f'WARNING: no data in radioid.net for {peer_id}')
                 continue
-            location = repeater_data.get('city') + ', ' + repeater_data.get('state')
+            #print(repeater_data)
+            location = repeater_data.get('city').strip() + ', ' + repeater_data.get('state').strip()
             my_location = repeater.get('location')
             if my_location != location and location not in my_location:
                 print(f'location mismatch! old location was {repeater.get("location")}, radioid has {location}.')
                 repeater['location'] = location
-                output = float(repeater.get('output') or 0)
-                frequency = float(repeater_data.get('frequency') or 0)
-                if output != frequency:
-                    print(f'freq mismatch, mine: {output}, radioid:{frequency}')
-                my_color_code = safe_int(repeater.get('color_code') or -1)
-                color_code = safe_int(repeater_data.get('color_code') or -1)
-                if my_color_code != color_code:
-                    print(my_color_code, color_code)
-            #rint(repeater)
-            #rint(repeater_data)
-            print('----------------------')
-            # updated += 1
-        # break
+                updated += 1
+            my_tx = float(repeater.get('tx') or 0)
+            my_rx = float(repeater.get('rx') or 0)
+            radio_id_tx = float(repeater_data.get('frequency') or 0)
+            offset = float(repeater_data.get('offset') or 0)
+            radio_id_rx = round(radio_id_tx + offset, 4)
+            if my_tx != radio_id_tx:
+                print(f'tx freq mismatch, mine: {my_tx}, radioid: {radio_id_tx}')
+            if my_rx != radio_id_rx:
+                print(f'rx freq mismatch, mine: {my_rx}, radioid: {radio_id_rx}')
+            my_color_code = safe_int(repeater.get('colorcode') or -1)
+            color_code = safe_int(repeater_data.get('color_code') or -1)
+            if my_color_code != color_code:
+                print(f'color code mismatch, mine: {my_color_code}, radioid:{color_code}')
+                repeater['colorcode'] = color_code
+                updated += 1
+            radio_id_network = repeater_data.get('ipsc_network', 'unknown')
+            if radio_id_network == 'BM':
+                radio_id_network = 'Brandmeister'
+            # print(f'network: {radio_id_network}')
     if updated:
-        logging.info(f'updated {updated} repeater static talk groups')
+        logging.info(f'updated {updated} repeater data items')
         with open('repeaters.json', 'w') as data_file:
             json.dump(repeaters, data_file, indent=2)
 
