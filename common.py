@@ -318,6 +318,7 @@ talk_groups['Brandmeister'] = [
     {'name': 'Bridge', 'tg': 3100, 'description': 'Bridge', },
     {'name': 'USA Bridge', 'tg': 3100, 'description': 'Bridge', },
     {'name': 'Alabama', 'tg': 3101, 'description': 'Alabama State-wide', },
+    {'name': 'Alaska', 'tg': 3102, 'description': 'Alaska State-wide', },
     {'name': 'PAPA Chat', 'tg': 31077, 'description': 'PAPA Chat', },
     {'name': 'California - 10 Minute Limit', 'tg': 3106, 'description': 'California State-wide', },
     {'name': 'California', 'tg': 3106, 'description': 'California State-wide', },
