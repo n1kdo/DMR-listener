@@ -380,6 +380,7 @@ talk_groups['Brandmeister'] = [
     {'name': 'Georgia Skywarn', 'tg': 31139, 'description': 'Georgia Skywarn', },
     {'name': 'BSRG', 'tg': 311340, 'description': 'BSRG', },
     {'name': 'Maui County', 'tg': 31151, 'description': 'Maui County', },
+    {'name': 'Michigan Nets', 'tg': 31266, 'description': 'Michigan Nets', },
     {'name': 'NY-NJ-PA TriState', 'tg': 31360, 'description': 'NY-NJ-PA TriState', },
     {'name': 'Tidewater VA', 'tg': 31515, 'description': 'Tidewater VA', },
     {'name': 'America-Link', 'tg': 31656, 'description': 'America Link', },

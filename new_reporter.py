@@ -299,7 +299,7 @@ color: black;
         for repeater in sorted_repeaters:
             status = repeater.get('status', 0)
             if status != 1:
-                logging.warning(f'Not reporting repeater {repeater["id"]} {repeater["callsign"]} because it has status 0.')
+                logging.warning(f'Not reporting repeater {repeater["id"]} {repeater["callsign"]} because it has status != 1.')
                 continue
             last_heard = repeater.get('last_heard')
             notes = repeater.get('notes')
@@ -338,7 +338,7 @@ color: black;
                     else:
                         talk_group_data = None
                     if talk_group_data is None:
-                        if tg_number < 99999:
+                        if tg_number <= 99999:
                             logging.warning(f'missing talk group data for tg {tg_number} on peer {repeater["id"]} network {repeater["network"]}')
                         talk_group_data = {'description': f'Unknown talk group {tg_number}', 'tg': str(tg_number)}
                     if tg_timeslot == ts:

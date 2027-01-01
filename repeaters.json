@@ -23,14 +23,14 @@
   },
   {
     "id": 313269,
-    "status": 1,
+    "status": 0,
     "callsign": "AI1U",
     "rx": "447.6",
     "tx": "442.6",
     "colorcode": 3,
     "location": "Snellville, Georgia",
     "network": "",
-    "notes": "not networked?",
+    "notes": "Ham Digital",
     "talk_groups": [
       {
         "talkgroup": 3113,
@@ -46,7 +46,7 @@
   },
   {
     "id": 311326,
-    "status": 1,
+    "status": 0,
     "callsign": "AI1U",
     "rx": "447.5375",
     "tx": "442.5375",
@@ -1145,7 +1145,7 @@
   },
   {
     "id": 311321,
-    "status": 1,
+    "status": 0,
     "callsign": "N4TAW",
     "rx": "448.7375",
     "tx": "443.7375",
