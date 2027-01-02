@@ -22,7 +22,8 @@ from common import (ignore_peer_ids,
                     talk_group_name_to_number_mapping,
                     talk_group_alias_to_number_dict,
                     talk_group_number_to_name_dict,
-                    talk_group_network_number_to_name_dict)
+                    talk_group_network_number_to_name_dict,
+                    talk_group_number_to_data_mapping)
 # from common import less_interesting_talk_groups, less_interesting_talk_group_names
 
 BM_API_URL = 'https://api.brandmeister.network'
@@ -86,6 +87,11 @@ def validate_call_data(call):
     # O(1) lookup; the mapping is built first-wins in common.py, so this
     # resolves duplicated names (e.g. 'Kingsland Digital') the same way the
     # old linear scan did.
+    if site == 'Brandmeister':
+        found_talk_group = talk_group_number_to_data_mapping[site][dest_id]
+        if found_talk_group is not None:
+            return True
+
     found_talk_group = network_name_to_tg.get(call_talk_group_name)
     if found_talk_group is None:
         logging.warning(f'Cannot find talk group "{call_talk_group_name}" in network "{network_name}" on repeater "{repeater_name}".')
@@ -166,16 +172,17 @@ sio = socketio.AsyncClient(handle_sigint=False)
 @sio.event
 async def connect():
     logging.debug('sio.event connect')
-    # add interesting repeaters to the list of monitored data
-    for peer_id in interesting_peer_ids:
-        #print (peer_id)
-        try:
-            con = f'con_{peer_id}'
-            #await sio.emit('join', 'everything')
-            await sio.emit('join', con)
-            logging.debug(f"emitted join('{con}')")
-        except Exception as e:
-            logging.error(f'failed to join brandmeister live hub stream: {e}', exc_info=e)
+    # add Brandmeister reepeaters from json to the list of monitored data
+    for repeater in repeaters:
+        if repeater.get('network',' ') == 'Brandmeister':
+            peer_id = repeater.get('id', -1)
+            if peer_id != -1:
+                try:
+                    con = f'con_{peer_id}'
+                    await sio.emit('join', con)
+                    logging.debug(f"emitted join('{con}')")
+                except Exception as e:
+                    logging.error(f'failed to join brandmeister live hub stream: {e}', exc_info=e)
     # add interesting talk groups to the list of monitored data
     for tg in interesting_talk_groups:
         try:
